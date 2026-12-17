@@ -24,7 +24,7 @@ in separate Cloudflare zones, create the same rule once in each zone.
 Editor):
 
 ```txt
-(http.host eq "argus.binchitects.com" or http.host eq "binchitects.com")
+(http.host eq "farzan.binchitects.com" or http.host eq "binchitects.com")
 and not starts_with(http.request.uri.path, "/api/")
 and not starts_with(http.request.uri.path, "/assets/")
 and http.request.uri.path ne "/healthz"
@@ -84,9 +84,9 @@ curl -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
 Use two requests and check `cf-cache-status` and `age`:
 
 ```bash
-curl -sI https://argus.binchitects.com/ | grep -iE 'cf-cache-status|age|cache-control'
+curl -sI https://farzan.binchitects.com/ | grep -iE 'cf-cache-status|age|cache-control'
 sleep 2
-curl -sI https://argus.binchitects.com/ | grep -iE 'cf-cache-status|age|cache-control'
+curl -sI https://farzan.binchitects.com/ | grep -iE 'cf-cache-status|age|cache-control'
 ```
 
 Expected after the second request:
@@ -101,11 +101,11 @@ Also check:
 
 ```bash
 # Assets should already be HIT, with a long age and cache-control immutable.
-curl -sI https://argus.binchitects.com/assets/<hashed-file>.woff2 \
+curl -sI https://farzan.binchitects.com/assets/<hashed-file>.woff2 \
   | grep -iE 'cf-cache-status|age|cache-control'
 
 # Dynamic endpoints must never be cached.
-curl -sI https://argus.binchitects.com/api/health \
+curl -sI https://farzan.binchitects.com/api/health \
   | grep -iE 'cf-cache-status|cache-control'
 ```
 
@@ -127,9 +127,9 @@ If HTML still reports `DYNAMIC` after two requests:
 Free plans have three Page Rules. If Cache Rules remain `DYNAMIC` for HTML,
 create these **in this order**:
 
-1. `argus.binchitects.com/api/*`
+1. `farzan.binchitects.com/api/*`
    - Cache Level: **Bypass**
-2. `argus.binchitects.com/*`
+2. `farzan.binchitects.com/*`
    - Cache Level: **Cache Everything**
    - Edge Cache TTL: **2 hours**
    - Browser Cache TTL: **Respect Existing Headers**

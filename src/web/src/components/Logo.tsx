@@ -1,11 +1,11 @@
 
 import { Link } from '@/components/ui/LocalLink'
-import { ArgusMark } from '@/components/brand/ArgusMark'
+import { FarzanMark } from '@/components/brand/FarzanMark'
 import { cn } from '@/lib/cn'
 import { useLang } from '@/lib/i18n'
 
 /**
- * The masthead mark: an eye drawn in ink, the word Argus in Archivo with an
+ * The masthead mark: an eye drawn in ink, the word Core Intel in Archivo with an
  * iris-blue full stop, and the publisher's red-orange tag beneath.
  */
 export function Logo({ className }: { className?: string }) {
@@ -13,10 +13,10 @@ export function Logo({ className }: { className?: string }) {
 
   return (
     <Link to="/" className={cn('brand', className)}>
-      <ArgusMark className="brand-mark" label="" />
+      <FarzanMark className="brand-mark" label="" />
       <span className="brand-text">
         <span className="brand-name">
-          Argus Arena<span className="period">.</span>
+          Farzan Arena<span className="period">.</span>
         </span>
         <span className="brand-sub">Binchitects</span>
       </span>

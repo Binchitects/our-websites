@@ -22,7 +22,7 @@ fetch "$BASE_URL/"
 grep -qi "<title>.*Binchitects.*</title>" "$tmp/body" || fail "the title is missing"
 grep -qi 'property="og:image"' "$tmp/body" || fail "the social image meta is missing"
 grep -q 'Open by default' "$tmp/body" || fail "the page was not prerendered"
-grep -q 'href="https://argus.binchitects.com"' "$tmp/body" || fail "the link to Argus is missing"
+grep -q 'href="https://farzan.binchitects.com"' "$tmp/body" || fail "the link to Farzan Arena is missing"
 if grep -qi 'rel="stylesheet"' "$tmp/body" || grep -q '/assets/[^"]*\.css' "$tmp/body"; then
   fail "the stylesheet is still a render-blocking request"
 fi
@@ -35,7 +35,7 @@ fetch "$BASE_URL/fa"
 grep -qi "<title>.*Binchitects.*</title>" "$tmp/body" || fail "the Persian title is missing"
 grep -qi '<html[^>]*lang="fa"[^>]*dir="rtl"' "$tmp/body" || fail "the Persian page is not RTL"
 grep -q 'در باز است' "$tmp/body" || fail "the Persian page was not prerendered"
-grep -q 'href="https://argus.binchitects.com"' "$tmp/body" || fail "the Argus link is missing from the Persian page"
+grep -q 'href="https://farzan.binchitects.com"' "$tmp/body" || fail "the Farzan Arena link is missing from the Persian page"
 grep -qi 'hreflang="fa"' "$tmp/body" || fail "the Persian hreflang is missing"
 pass "/fa serves the prerendered Persian page"
 

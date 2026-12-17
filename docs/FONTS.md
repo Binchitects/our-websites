@@ -24,12 +24,12 @@ two faces each language needs first:
 ## What was cut
 
 The originals total roughly 241 KB per site. The committed subsets total about
-126 KB for Argus and 135 KB for the studio (the studio keeps a wider Archivo
+126 KB for Farzan Arena and 135 KB for the studio (the studio keeps a wider Archivo
 range for its braces). A visitor downloads only the faces their page uses:
 
-- Archivo is limited on the Argus site to `wght 100–720` and `wdth 100–112%`.
+- Archivo is limited on the Farzan Arena site to `wght 100–720` and `wdth 100–112%`.
   The studio uses `wdth 82–104%` because its braces and headings are narrower.
-  Those are the only ranges the CSS asks for. The Argus file is 33 KB; the
+  Those are the only ranges the CSS asks for. The Farzan Arena file is 33 KB; the
   studio file is 42 KB.
 - IBM Plex Sans is limited to `wght 100–700` (29 KB).
 - IBM Plex Mono is split into static 400 and 500 cuts (about 9 KB each).

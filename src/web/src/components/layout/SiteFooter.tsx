@@ -81,7 +81,7 @@ export function SiteFooter() {
         </div>
 
         <p className="footer-word" aria-hidden>
-          Argus Arena<span className="period">.</span>
+          Farzan Arena<span className="period">.</span>
         </p>
       </div>
     </footer>

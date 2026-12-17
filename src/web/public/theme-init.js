@@ -2,7 +2,7 @@
 // Kept as a file (not an inline script) so the web image can keep script-src 'self'.
 ;(function () {
   try {
-    var stored = localStorage.getItem('argus-theme')
+    var stored = localStorage.getItem('farzan-theme')
     // Paper is the primary face: only an explicit dark preference starts dark.
     var theme =
       stored === 'light' || stored === 'dark'

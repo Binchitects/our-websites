@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { langFromPath, type Lang } from './i18n'
 import { routeMeta } from './route-meta'
 
-export const SITE_URL = 'https://argus.binchitects.com'
+export const SITE_URL = 'https://farzan.binchitects.com'
 
 type Seo = {
   title: string

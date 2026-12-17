@@ -1,4 +1,4 @@
-/** A six-band calibration strip: the Argus spectrum, used as a section marker. */
+/** A six-band calibration strip: the Core Intel spectrum, used as a section marker. */
 export function Spectrum({ className }: { className?: string }) {
   return (
     <div className={['spectrum', className].filter(Boolean).join(' ')} aria-hidden>

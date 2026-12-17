@@ -33,7 +33,7 @@ export function ArticleOpener({
         <div className="dateline opener-dateline">
           <span className="dateline-strong">{section}</span>
           <span className="dot-sep">/</span>
-          <span>Argus Arena</span>
+          <span>Farzan Arena</span>
           <span className="dot-sep">/</span>
           <span className="dateline-hide">Binchitects</span>
           <span className="push">v{SITE.version}</span>

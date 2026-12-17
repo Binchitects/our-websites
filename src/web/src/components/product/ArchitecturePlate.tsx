@@ -83,7 +83,7 @@ export function ArchitecturePlate() {
       className="arch"
       viewBox="0 0 980 400"
       role="img"
-      aria-label="System section: people and tools enter through Traefik, which routes to the web app, the .NET app and API, and Argus. The app calls the model gateway and the GPUs; Argus reads GitLab; the app keeps state in Postgres. Prometheus, Loki and Alertmanager watch it all."
+      aria-label="System section: people and tools enter through Traefik, which routes to the web app, the .NET app and API, and Core Intel. The app calls the model gateway and the GPUs; Core Intel reads GitLab; the app keeps state in Postgres. Prometheus, Loki and Alertmanager watch it all."
     >
       <defs>
         <pattern id="arch-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -125,7 +125,7 @@ export function ArchitecturePlate() {
           <rect key={c} x={i * 14} y="-6" width="9" height="4" fill={`var(${c})`} />
         ))}
         <text x="248" y="0" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="7.2" letterSpacing="2" fill={dim}>
-          ARGUS ARENA 7.7
+          FARZAN ARENA 8.9
         </text>
       </g>
 
@@ -164,7 +164,7 @@ export function ArchitecturePlate() {
 
       {node(406, 48, 168, 64, '03', 'Web app', ['React, served as static files'], 'STATIC FILES')}
       {node(406, 144, 168, 92, '04', '.NET app and API', ['keys, ledger, audit log,', 'rights, budgets'], '.NET 10', true)}
-      {node(406, 268, 168, 64, '05', 'Argus', ['code index · MCP · docs'], 'READ-ONLY INDEX')}
+      {node(406, 268, 168, 64, '05', 'Core Intel', ['code index · MCP · docs'], 'READ-ONLY INDEX')}
 
       <path d="M574 190 H602" stroke={blue} strokeWidth="1" markerEnd="url(#arch-arrow)" />
       {node(604, 144, 136, 92, '06', 'Model gateway', ['keys · ledger ·', 'model rights'], 'LITELLM, REPLACED')}

@@ -4,7 +4,7 @@ export type PageName =
   | 'Home'
   | 'Platform'
   | 'CodeArena'
-  | 'ArgusPage'
+  | 'GraphPage'
   | 'Security'
   | 'Changelog'
   | 'Contact'
@@ -16,7 +16,7 @@ const LOADERS: Record<PageName, () => Promise<Record<string, unknown>>> = {
   Home: () => import('./Home'),
   Platform: () => import('./Platform'),
   CodeArena: () => import('./CodeArena'),
-  ArgusPage: () => import('./ArgusPage'),
+  GraphPage: () => import('./GraphPage'),
   Security: () => import('./Security'),
   Changelog: () => import('./Changelog'),
   Contact: () => import('./Contact'),
@@ -47,8 +47,8 @@ export function pageForPath(pathname: string): PageName {
       return 'Platform'
     case 'code-arena':
       return 'CodeArena'
-    case 'argus':
-      return 'ArgusPage'
+    case 'graph':
+      return 'GraphPage'
     case 'security':
       return 'Security'
     case 'changelog':

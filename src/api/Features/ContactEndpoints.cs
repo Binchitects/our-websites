@@ -167,7 +167,7 @@ public static partial class ContactEndpoints
             client.Timeout = TimeSpan.FromSeconds(5);
             var payload = JsonSerializer.Serialize(new
             {
-                text = $"New ARGUS site enquiry: {Topics.GetValueOrDefault(record.Topic, record.Topic)}",
+                text = $"New Farzan Arena site enquiry: {Topics.GetValueOrDefault(record.Topic, record.Topic)}",
                 id = record.Id,
                 name = record.Name,
                 email = record.Email,

@@ -9,10 +9,10 @@ import { useLang } from '@/lib/i18n'
 export function NotFound() {
   const fa = useLang() === 'fa'
   useSeo({
-    title: fa ? 'صفحه پیدا نشد — ARGUS' : 'Page not found — ARGUS',
+    title: fa ? 'صفحه پیدا نشد — Farzan Arena' : 'Page not found — Farzan Arena',
     description: fa
-      ? 'آن صفحه وجود ندارد. از پلتفرم، Code Arena، Argus یا کد منبع شروع کنید.'
-      : 'That page does not exist. Start from the platform, Code Arena, Argus, or the source.',
+      ? 'آن صفحه وجود ندارد. از پلتفرم، Code Arena، Core Intel یا کد منبع شروع کنید.'
+      : 'That page does not exist. Start from the platform, Code Arena, Core Intel, or the source.',
     path: fa ? '/fa/404' : '/404',
     lang: fa ? 'fa' : 'en',
   })
@@ -47,8 +47,8 @@ export function NotFound() {
             <Link to="/code-arena" className="text-link">
               Code Arena
             </Link>
-            <Link to="/argus" className="text-link">
-              Argus
+            <Link to="/core-intel" className="text-link">
+              Core Intel
             </Link>
             <Link to="/security" className="text-link">
               {fa ? 'امنیت' : 'Security'}

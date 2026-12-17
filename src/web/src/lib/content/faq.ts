@@ -1,7 +1,7 @@
 export const FAQS = [
   {
-    question: 'What does ARGUS need to run?',
-    questionFa: 'برای اجرای ARGUS چه چیزی لازم است؟',
+    question: 'What does Farzan Arena need to run?',
+    questionFa: 'برای اجرای Farzan Arena چه چیزی لازم است؟',
     answer:
       'A Linux host with Docker (or rootless Podman) and an NVIDIA GPU for the model engines. A quick start is a clone, a filled-in .env, and docker compose up -d. For a host with no internet there is one .run file that carries everything, and for a cluster there is a Helm chart.',
     answerFa:
@@ -27,25 +27,25 @@ export const FAQS = [
     question: 'Does it replace our GitLab?',
     questionFa: 'آیا جای GitLab ما را می‌گیرد؟',
     answer:
-      'No. Argus reads GitLab with a read-only token and mirrors what it needs. It never writes to your repositories. Each person sees exactly what their own GitLab account can read, enforced in SQL, not by a prompt.',
+      'No. Core Intel reads GitLab with a read-only token and mirrors what it needs. It never writes to your repositories. Each person sees exactly what their own GitLab account can read, enforced in SQL, not by a prompt.',
     answerFa:
-      'خیر. Argus با یک توکن فقط‌خواندنی GitLab را می‌خواند و آنچه لازم دارد آینه می‌کند. هرگز در مخزن‌های شما نمی‌نویسد. هر فرد دقیقاً همان چیزی را می‌بیند که حساب GitLab خودش می‌تواند بخواند؛ این محدودیت در SQL اعمال می‌شود، نه در prompt.',
+      'خیر. Core Intel با یک توکن فقط‌خواندنی GitLab را می‌خواند و آنچه لازم دارد آینه می‌کند. هرگز در مخزن‌های شما نمی‌نویسد. هر فرد دقیقاً همان چیزی را می‌بیند که حساب GitLab خودش می‌تواند بخواند؛ این محدودیت در SQL اعمال می‌شود، نه در prompt.',
   },
   {
     question: 'How does Code Arena fit with the chat?',
     questionFa: 'Code Arena چطور با چت هماهنگ می‌شود؟',
     answer:
-      'Code Arena is a coding agent with a browser IDE, installed on a developer’s machine as one file. It talks only to your Arena, uses the same models and tools as the chat, works as that person, and every session is synced with the web chat.',
+      'Code Arena is our coding agent: one program for the terminal and an IDE, now with its own site and releases. Signed in to your Arena it uses the same models and tools as the chat, works as that person, and every session is synced with the web chat.',
     answerFa:
-      'Code Arena یک عامل کدنویسی با IDE مرورگری است که به‌صورت یک فایل روی دستگاه توسعه‌دهنده نصب می‌شود. فقط با Arena شما حرف می‌زند، از همان مدل‌ها و ابزارهای چت استفاده می‌کند، با هویت همان فرد کار می‌کند و هر نشستش با چت وب هم‌گام است.',
+      'Code Arena عامل کدنویسی ماست: یک برنامه برای ترمینال و یک IDE، که حالا سایت و انتشارهای خودش را دارد. وقتی به Arena شما وارد شود از همان مدل‌ها و ابزارهای چت استفاده می‌کند، با هویت همان فرد کار می‌کند و هر نشستش با چت وب هم‌گام است.',
   },
   {
     question: 'What does it cost?',
     questionFa: 'هزینه‌اش چقدر است؟',
     answer:
-      'Argus Arena is free to use under the AGPL-3.0-only. A commercial licence is for uses the AGPL does not fit: a hosted or managed offering without publishing your source, closed distribution, private modifications used over a network, or use of the names and logos. Tell us what you are building and we will point you to the right one.',
+      'Farzan Arena is free to use under the AGPL-3.0-only. A commercial licence is for uses the AGPL does not fit: a hosted or managed offering without publishing your source, closed distribution, private modifications used over a network, or use of the names and logos. A commercial licence is royalty-based: 15% of cumulative gross sales up to $500,000, 10% up to $2,000,000 and 5% above, for products and services that include or derive from Farzan Arena. Using it inside your own company costs nothing under the AGPL.',
     answerFa:
-      'Argus Arena تحت مجوز AGPL-3.0-only رایگان است. مجوز تجاری برای مواردی است که AGPL پاسخ نمی‌دهد: ارائهٔ میزبانی‌شده یا مدیریت‌شده بدون انتشار کد منبع، توزیع بسته، تغییرات خصوصی که در شبکه استفاده می‌شوند، یا استفاده از نام‌ها و نشان‌ها. بگویید چه می‌سازید تا به گزینهٔ درست راهنمایی‌تان کنیم.',
+      'Farzan Arena تحت مجوز AGPL-3.0-only رایگان است. مجوز تجاری برای مواردی است که AGPL پاسخ نمی‌دهد: ارائهٔ میزبانی‌شده یا مدیریت‌شده بدون انتشار کد منبع، توزیع بسته، تغییرات خصوصی که در شبکه استفاده می‌شوند، یا استفاده از نام‌ها و نشان‌ها. مجوز تجاری مبتنی بر حق‌امتیاز است: ۱۵٪ از فروش ناخالص تجمعی تا ۵۰۰٬۰۰۰ دلار، ۱۰٪ تا ۲٬۰۰۰٬۰۰۰ دلار و ۵٪ بیش از آن، برای محصول‌ها و خدماتی که Farzan Arena را در بر دارند یا از آن مشتق شده‌اند. استفاده در شرکت خودتان تحت AGPL هزینه‌ای ندارد.',
   },
   {
     question: 'Can we keep our existing sign-in?',

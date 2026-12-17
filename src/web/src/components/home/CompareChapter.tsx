@@ -43,8 +43,8 @@ export function CompareChapter() {
         <table className="table">
           <caption className="sr-only">
             {fa
-              ? 'مقایسهٔ Argus Arena، دستیارهای ابری هوش مصنوعی و یک استک خودساخته'
-              : 'A comparison of Argus Arena, cloud AI assistants and a do-it-yourself stack'}
+              ? 'مقایسهٔ Farzan Arena، دستیارهای ابری هوش مصنوعی و یک استک خودساخته'
+              : 'A comparison of Farzan Arena, cloud AI assistants and a do-it-yourself stack'}
           </caption>
           <thead>
             <tr>
@@ -52,7 +52,7 @@ export function CompareChapter() {
                 {fa ? 'چه چیزی مهم است' : 'What matters'}
               </th>
               <th scope="col" className="us" style={{ width: '22%' }}>
-                Argus Arena
+                Farzan Arena
               </th>
               <th scope="col" style={{ width: '24%' }}>
                 {fa ? 'دستیارهای ابری' : 'Cloud AI assistants'}

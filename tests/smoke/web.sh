@@ -27,16 +27,16 @@ check_route() {
   pass "$route serves its prerendered shell"
 }
 
-check_route "/" "ARGUS"
+check_route "/" "Farzan Arena"
 check_route "/platform" "Platform"
 check_route "/code-arena" "Code Arena"
-check_route "/argus" "Argus"
+check_route "/core-intel" "Core Intel"
 check_route "/security" "Security"
 check_route "/changelog" "Changelog"
 check_route "/contact" "Talk to us"
 check_route "/privacy" "Privacy"
 check_route "/brand" "Brand"
-check_route "/fa" "ARGUS"
+check_route "/fa" "Farzan Arena"
 check_route "/fa/platform" "پلتفرم"
 check_route "/fa/brand" "برند"
 

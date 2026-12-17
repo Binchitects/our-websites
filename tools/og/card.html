@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url('../../src/web/src/assets/fonts/archivo.woff2');font-weight:100 720;font-stretch:100% 112%}
+@font-face{font-family:Plex;src:url('../../src/web/src/assets/fonts/plex-mono-500.woff2');font-weight:500}
+@font-face{font-family:PlexSans;src:url('../../src/web/src/assets/fonts/plex-sans.woff2');font-weight:100 700}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#06131f;color:#eef1ea;font-family:PlexSans,sans-serif;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px}
+.glow{position:absolute;right:-120px;top:-80px;width:760px;height:760px;background:radial-gradient(circle,rgba(20,184,166,.38),rgba(20,184,166,0) 65%)}
+.rule{position:absolute;left:72px;right:72px;top:72px;height:1px;background:rgba(238,241,234,.35)}
+.spec{position:absolute;left:72px;top:73px;width:260px;height:5px;display:flex}
+.spec i{flex:1}
+.kicker{position:absolute;left:72px;top:104px;font:500 17px/1 Plex,monospace;letter-spacing:.2em;text-transform:uppercase;color:#5eead4}
+h1{position:absolute;left:72px;top:160px;width:760px;white-space:nowrap;font-family:Archivo;font-weight:680;font-stretch:104%;font-size:100px;line-height:.96;letter-spacing:-.045em}
+h1 em{font-style:normal;color:#5eead4}
+p{position:absolute;left:72px;bottom:112px;width:620px;font-size:26px;line-height:1.4;color:rgba(238,241,234,.78)}
+.foot{position:absolute;left:72px;right:72px;bottom:48px;display:flex;justify-content:space-between;font:500 16px Plex,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,241,234,.6)}
+.foot b{color:#ff6a3d;font-weight:500}
+svg{position:absolute;right:64px;top:112px;width:400px;height:400px}
+</style></head><body>
+<div class="grid"></div><div class="glow"></div>
+<div class="rule"></div>
+<div class="spec"><i style="background:#14b8a6"></i><i style="background:#1d5fd1"></i><i style="background:#4d7c0f"></i><i style="background:#5b3bd6"></i><i style="background:#f59e0b"></i><i style="background:#b02458"></i></div>
+<div class="kicker" id="k"></div>
+<h1 id="h"></h1>
+<p id="p"></p>
+<div class="foot"><span id="d"></span><span><b>Binchitects</b></span></div>
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="bg" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#12304a"/><stop offset="1" stop-color="#0a1c2c"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d8075"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3eef0"/></linearGradient>
+<radialGradient id="i" cx=".42" cy=".32" r=".9"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs>
+<rect x="72" y="72" width="880" height="880" rx="230" fill="url(#bg)" stroke="rgba(238,241,234,.25)" stroke-width="4"/>
+<path d="M160 790 L428 238 Q446 204 482 204 L542 204 Q578 204 596 238 L864 790 L748 790 Q724 790 710 764 L512 352 L314 764 Q300 790 276 790 Z" fill="url(#a)"/>
+<circle cx="392" cy="556" r="132" fill="url(#w)"/><circle cx="632" cy="556" r="132" fill="url(#w)"/>
+<circle cx="400" cy="560" r="76" fill="url(#i)"/><circle cx="624" cy="560" r="76" fill="url(#i)"/>
+<circle cx="404" cy="562" r="36" fill="#0b1720"/><circle cx="620" cy="562" r="36" fill="#0b1720"/>
+<circle cx="426" cy="534" r="15" fill="#fff"/><circle cx="642" cy="534" r="15" fill="#fff"/>
+<path d="M512 640 L476 600 Q512 584 548 600 Z" fill="#f59e0b"/></svg>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('k').textContent=q.get('k')||'';
+document.getElementById('h').innerHTML=q.get('h')||'';
+document.getElementById('p').textContent=q.get('p')||'';
+document.getElementById('d').textContent=q.get('d')||'';
+</script></body></html>

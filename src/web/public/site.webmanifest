@@ -1,11 +1,11 @@
 {
-  "name": "ARGUS",
-  "short_name": "ARGUS",
-  "description": "Your team's private AI, on your hardware: Argus Arena, Code Arena and the Argus code index.",
+  "name": "Farzan Arena",
+  "short_name": "Farzan",
+  "description": "Your team's private AI, on your hardware: Farzan Arena, Code Arena and the Core Intel code index.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b100c",
-  "theme_color": "#0b100c",
+  "background_color": "#06131f",
+  "theme_color": "#06131f",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },

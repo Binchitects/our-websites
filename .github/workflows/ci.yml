@@ -45,6 +45,24 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  code-arena:
+    name: code-arena — type, test, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/code-arena
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/code-arena/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   api:
     name: api — build
     runs-on: ubuntu-latest
@@ -58,7 +76,7 @@ jobs:
   images:
     name: images — build and smoke
     runs-on: ubuntu-latest
-    needs: [web, binchitects, api]
+    needs: [web, code-arena, binchitects, api]
     steps:
       - uses: actions/checkout@v4
       - name: Make a self-signed certificate and a local .env
@@ -67,10 +85,11 @@ jobs:
           openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
             -keyout deploy/tls/privkey.pem -out deploy/tls/fullchain.pem \
             -subj "/CN=binchitects.com" \
-            -addext "subjectAltName=DNS:argus.binchitects.com,DNS:binchitects.com"
-          sudo sh -c 'printf "\n127.0.0.1 argus.binchitects.com binchitects.com\n" >> /etc/hosts'
+            -addext "subjectAltName=DNS:farzan.binchitects.com,DNS:code-arena.binchitects.com,DNS:binchitects.com"
+          sudo sh -c 'printf "\n127.0.0.1 farzan.binchitects.com code-arena.binchitects.com binchitects.com\n" >> /etc/hosts'
           cat > .env <<'ENV'
-          ARGUS_DOMAIN=argus.binchitects.com
+          FARZAN_DOMAIN=farzan.binchitects.com
+          CODE_ARENA_DOMAIN=code-arena.binchitects.com
           BINCHIECTS_DOMAIN=binchitects.com
           TLS_CERT_FILE=./deploy/tls/fullchain.pem
           TLS_KEY_FILE=./deploy/tls/privkey.pem
@@ -83,9 +102,10 @@ jobs:
         run: docker compose up -d --build --wait --wait-timeout 180
       - name: Smoke both sites and the API through Traefik
         run: |
-          BASE_URL=https://argus.binchitects.com CURL_OPTS="-k" tests/smoke/web.sh
-          BASE_URL=https://argus.binchitects.com CURL_OPTS="-k" \
+          BASE_URL=https://farzan.binchitects.com CURL_OPTS="-k" tests/smoke/web.sh
+          BASE_URL=https://farzan.binchitects.com CURL_OPTS="-k" \
             ADMIN_TOKEN=ci-token SKIP_RATE_LIMIT=1 tests/smoke/api.sh
+          BASE_URL=https://code-arena.binchitects.com CURL_OPTS="-k" tests/smoke/code-arena.sh
           BASE_URL=https://binchitects.com CURL_OPTS="-k" tests/smoke/binchitects.sh
       - name: Logs on failure
         if: failure()

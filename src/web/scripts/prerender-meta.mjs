@@ -9,7 +9,7 @@ import path from 'node:path'
  * plus a sitemap and robots.txt. The app still renders on the client.
  */
 const DIST = path.resolve('dist')
-const ORIGIN = 'https://argus.binchitects.com'
+const ORIGIN = 'https://farzan.binchitects.com'
 
 const routes = JSON.parse(await readFile(path.resolve('src/routes.json'), 'utf8'))
 const escape = (value) =>
@@ -69,7 +69,7 @@ async function withMeta(html, route, lang) {
   html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${url}" />`)
   html = html.replace(
     /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
-    `<meta property="og:image:alt" content="${lang === 'fa' ? 'ARGUS ARENA. با حروف سنگین Archivo روی کاغذ گچی، نشان چشم و طیف شش‌باندی Argus، کنار یک پنل مشکی Binchitects با رنگ قرمز-نارنجی.' : 'ARGUS ARENA. in heavy Archivo on chalk paper, with the roundel of the eye and the six-band Argus spectrum, beside a black Binchitects panel in red-orange.'}" />`,
+    `<meta property="og:image:alt" content="${lang === 'fa' ? 'Farzan Arena — جغدی در حرف A با دو چشم کهربایی روی زمینهٔ سرمه‌ای، کنار تیتر «هوشمندی، داخل خانهٔ خودتان».' : 'Farzan Arena — the owl in the letter A, two amber eyes, on a navy panel beside the headline: Intelligence, kept in-house.'}" />`,
   )
   html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${title}" />`)
   html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${description}" />`)
@@ -88,10 +88,37 @@ async function withMeta(html, route, lang) {
     `<link rel="alternate" hreflang="en" href="${en}" />`,
     `<link rel="alternate" hreflang="fa" href="${fa}" />`,
     `<link rel="alternate" hreflang="x-default" href="${en}" />`,
-    `<meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}" />`,
-    `<meta property="og:locale:alternate" content="${lang === 'fa' ? 'en_US' : 'fa_IR'}" />`,
+    `<meta property="og:locale" content="${lang === 'fa' ? 'Farzan Arena — جغدی در حرف A با دو چشم کهربایی روی زمینهٔ سرمه‌ای، کنار تیتر «هوشمندی، داخل خانهٔ خودتان».' : 'Farzan Arena — the owl in the letter A, two amber eyes, on a navy panel beside the headline: Intelligence, kept in-house.'}" />`,
+    `<meta property="og:locale:alternate" content="${lang === 'fa' ? 'Farzan Arena — جغدی در حرف A با دو چشم کهربایی روی زمینهٔ سرمه‌ای، کنار تیتر «هوشمندی، داخل خانهٔ خودتان».' : 'Farzan Arena — the owl in the letter A, two amber eyes, on a navy panel beside the headline: Intelligence, kept in-house.'}" />`,
   ].join('\n    ')
-  html = html.replace('</head>', `  ${alternates}\n  </head>`)
+  const crumbs = [{ name: lang === 'fa' ? 'خانه' : 'Home', url: `${ORIGIN}${lang === 'fa' ? '/fa' : '/'}` }]
+  if (route.path !== '/') crumbs.push({ name: local.title.split(/ [—|] /)[0], url })
+  const page = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': route.path === '/' ? 'WebPage' : 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: local.title,
+        description: local.description,
+        inLanguage: lang,
+        isPartOf: { '@id': `${ORIGIN}/#website` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: crumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.url,
+        })),
+      },
+    ],
+  }).replace(/</g, '\\u003c')
+  html = html.replace('</head>', `  ${alternates}\n    <script type="application/ld+json">${page}</script>\n  </head>`)
 
   if (!html.includes(`rel="canonical" href="${url}"`)) {
     throw new Error(`Could not set the canonical URL for ${localized(route, lang)}.`)
@@ -117,9 +144,9 @@ for (const route of routes) {
 // The 404 page is served with a real 404 status by nginx; keep it out of the index.
 for (const lang of ['en', 'fa']) {
   const routePath = lang === 'fa' ? '/fa/404' : '/404'
-  const title = escape(lang === 'fa' ? 'صفحه پیدا نشد — ARGUS' : 'Page not found — ARGUS')
+  const title = escape(lang === 'fa' ? 'صفحه پیدا نشد — Farzan Arena' : 'Page not found — Farzan Arena')
   const description = escape(
-    lang === 'fa' ? 'آن صفحه وجود ندارد. از پلتفرم، Code Arena، Argus یا کد منبع شروع کنید.' : 'That page does not exist. Start from the platform, Code Arena, Argus, or the source.',
+    lang === 'fa' ? 'آن صفحه وجود ندارد. از پلتفرم، Code Arena، Core Intel یا کد منبع شروع کنید.' : 'That page does not exist. Start from the platform, Code Arena, Core Intel, or the source.',
   )
   const url = `${ORIGIN}${routePath}`
   const markup = await render(routePath)

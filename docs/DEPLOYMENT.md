@@ -2,7 +2,7 @@
 
 One Compose stack: **Traefik** terminates TLS with a certificate you supply,
 routes each hostname to its own web image, and redirects HTTP to HTTPS.
-**binchitects** serves the studio page, **web** serves Argus and proxies `/api`
+**binchitects** serves the studio page, **code-arena** serves the Code Arena site, **web** serves Farzan Arena and proxies `/api`
 to **api** (.NET 10). There is no certificate authority, no ACME account and no
 external runtime dependency.
 
@@ -13,7 +13,7 @@ A deployment is three things: DNS, a certificate covering both names, and a
 
 Point these at the host, with `A` records (and `AAAA` if the host has IPv6):
 
-- `argus.binchitects.com` — the Argus host (`ARGUS_DOMAIN`)
+- `farzan.binchitects.com` — the Farzan Arena host (`FARZAN_DOMAIN`)
 - `binchitects.com` — the studio apex (`BINCHIECTS_DOMAIN`)
 
 Ports 80 and 443 must reach the host. Traefik redirects all port-80 requests to
@@ -32,7 +32,7 @@ openssl x509 -in deploy/tls/fullchain.pem -noout -subject -ext subjectAltName
 Expected SANs:
 
 ```
-DNS:argus.binchitects.com, DNS:binchitects.com
+DNS:farzan.binchitects.com, DNS:binchitects.com
 ```
 
 Point Traefik elsewhere with `TLS_CERT_FILE` and `TLS_KEY_FILE` if the files live
@@ -75,7 +75,7 @@ one-year immutable header for hashed assets. Cloudflare does not cache HTML by
 default, so add a **Cache Rule** covering both hostnames (one per zone if they
 are separate zones):
 
-- **Expression**: the host matches (`argus.binchitects.com` or
+- **Expression**: the host matches (`farzan.binchitects.com` or
   `binchitects.com`); the path does not start with `/api/` or `/assets/`, is not
   `/healthz`, and contains no file extension.
 - **Cache eligibility**: *Eligible for cache*.
@@ -91,7 +91,7 @@ The complete guide, including the Free-plan Page Rules fallback, is
 Keep `/api/*`, `/assets/*` and `/healthz` out of the rule. After a deploy,
 always purge the HTML: the old document points at old hashed asset names, which
 the new image no longer contains. On Free the edge TTL is two hours, so a purge
-is not optional. Check the result with `curl -skI https://argus.binchitects.com/`
+is not optional. Check the result with `curl -skI https://farzan.binchitects.com/`
 and look for `cf-cache-status: HIT` on the second request.
 
 #### 526 Invalid SSL certificate with Full (strict)
@@ -161,7 +161,7 @@ openssl x509 -in deploy/tls/fullchain.pem -noout \
   -subject -issuer -dates -ext subjectAltName
 
 # What is Traefik actually presenting on 443?
-openssl s_client -connect 127.0.0.1:443 -servername argus.binchitects.com \
+openssl s_client -connect 127.0.0.1:443 -servername farzan.binchitects.com \
   </dev/null 2>/dev/null \
   | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
 ```
@@ -174,14 +174,14 @@ contents are wrong.
 Also check:
 
 - **SAN coverage.** The Origin CA certificate must include
-  `binchitects.com` and `argus.binchitects.com`; `*.binchitects.com` covers
-  `argus`, but not the apex.
+  `binchitects.com` and `farzan.binchitects.com`; `*.binchitects.com` covers
+  `farzan`, but not the apex.
 - **Key pair.** The key in `TLS_KEY_FILE` must match the certificate. A
   mismatch makes Traefik fall back to its default certificate.
 - **Reload.** Recreate the edge after replacing files:
   `docker compose up -d --force-recreate edge`.
 - **DNS.** Both hostnames must reach the same origin. A stale DNS record for
-  `argus` can make only that hostname fail.
+  `farzan` can make only that hostname fail.
 - **Tunnel.** If Cloudflare reaches the stack through `cloudflared`, set the
   tunnel origin to `https://localhost:443` and enable **No TLS Verify** for an
   Origin CA certificate; `cloudflared` validates against the system trust
@@ -196,21 +196,21 @@ Server → Create Certificate**.
 Check the origin directly from the server:
 
 ```bash
-curl -skI https://127.0.0.1/ -H 'Host: argus.binchitects.com'
+curl -skI https://127.0.0.1/ -H 'Host: farzan.binchitects.com'
 # 200 is correct; 308 to the same URL means the HTTPS port is not reaching websecure
 ```
 
 ## 3. First deploy
 
 ```bash
-git clone <this repository> argus-site && cd argus-site
+git clone <this repository> farzan-site && cd farzan-site
 cp .env.example .env
 ```
 
 Edit `.env`:
 
 ```dotenv
-ARGUS_DOMAIN=argus.binchitects.com
+FARZAN_DOMAIN=farzan.binchitects.com
 BINCHIECTS_DOMAIN=binchitects.com
 TLS_CERT_FILE=./deploy/tls/fullchain.pem
 TLS_KEY_FILE=./deploy/tls/privkey.pem
@@ -225,7 +225,7 @@ Then:
 ```bash
 docker compose up -d --build      # or `docker compose up --build` in the foreground
 docker compose ps
-curl -fsS https://argus.binchitects.com/api/health
+curl -fsS https://farzan.binchitects.com/api/health
 curl -fsS https://binchitects.com/ >/dev/null
 ```
 
@@ -247,10 +247,10 @@ A certificate with local names lets you run the real stack without DNS:
 openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
   -keyout deploy/tls/privkey.pem -out deploy/tls/fullchain.pem \
   -subj "/CN=binchitects.localhost" \
-  -addext "subjectAltName=DNS:argus.localhost,DNS:binchitects.localhost"
+  -addext "subjectAltName=DNS:farzan.localhost,DNS:binchitects.localhost"
 
 cat > .env <<'ENV'
-ARGUS_DOMAIN=argus.localhost
+FARZAN_DOMAIN=farzan.localhost
 BINCHIECTS_DOMAIN=binchitects.localhost
 TLS_CERT_FILE=./deploy/tls/fullchain.pem
 TLS_KEY_FILE=./deploy/tls/privkey.pem
@@ -264,7 +264,7 @@ docker compose up -d --build
 ```
 
 Open <https://binchitects.localhost:9443> and
-<https://argus.localhost:9443>. Browsers resolve `*.localhost` to the loopback
+<https://farzan.localhost:9443>. Browsers resolve `*.localhost` to the loopback
 address; accept the self-signed certificate warning. If your browser does not
 resolve it, add both names to `/etc/hosts` as `127.0.0.1`.
 
@@ -276,10 +276,10 @@ directly.
 
 | Container | User | Port | Writes | Health |
 |---|---|---|---|---|
-| `argus-site-edge-1` | root (key read only) | 80, 443 | nothing; `/tmp` | Traefik starts ready |
-| `argus-site-binchitects-1` | `nginx` (uid 100) | 8080, internal | `/tmp` only | `GET /healthz` |
-| `argus-site-web-1` | `nginx` (uid 100) | 8080, internal | `/tmp` only | `GET /healthz` |
-| `argus-site-api-1` | `10001:10001` | 8080, internal | `/data` volume | `GET /healthz` |
+| `farzan-site-edge-1` | root (key read only) | 80, 443 | nothing; `/tmp` | Traefik starts ready |
+| `farzan-site-binchitects-1` | `nginx` (uid 100) | 8080, internal | `/tmp` only | `GET /healthz` |
+| `farzan-site-web-1` | `nginx` (uid 100) | 8080, internal | `/tmp` only | `GET /healthz` |
+| `farzan-site-api-1` | `10001:10001` | 8080, internal | `/data` volume | `GET /healthz` |
 
 The web and API containers run read-only roots with all Linux capabilities
 dropped and `no-new-privileges`. Traefik runs read-only with only
@@ -297,7 +297,7 @@ migrate or vacuum.
 
 ```bash
 docker run --rm \
-  -v argus-site_site-data:/data:ro \
+  -v farzan-site_site-data:/data:ro \
   -v "$PWD":/backup \
   alpine tar -czf /backup/site-data-$(date +%F).tar.gz -C /data .
 ```
@@ -306,7 +306,7 @@ docker run --rm \
 
 ```bash
 docker compose stop api
-docker run --rm -v argus-site_site-data:/data -v "$PWD":/backup alpine \
+docker run --rm -v farzan-site_site-data:/data -v "$PWD":/backup alpine \
   sh -c 'rm -f /data/*.jsonl && tar -xzf /backup/site-data-YYYY-MM-DD.tar.gz -C /data'
 docker compose start api
 ```
@@ -315,7 +315,7 @@ docker compose start api
 
 ```bash
 curl -fsS -H "X-Admin-Token: $ADMIN_TOKEN" \
-  "https://argus.binchitects.com/api/admin/leads?limit=1000" -o leads.csv
+  "https://farzan.binchitects.com/api/admin/leads?limit=1000" -o leads.csv
 ```
 
 The endpoint is off (404) when `ADMIN_TOKEN` is empty. The token is compared in
@@ -338,7 +338,7 @@ contact file is forward compatible by design.
 
 | Variable | Default | Notes |
 |---|---|---|
-| `ARGUS_DOMAIN` | `argus.binchitects.com` | Host routed to the Argus image |
+| `FARZAN_DOMAIN` | `farzan.binchitects.com` | Host routed to the Farzan Arena image |
 | `BINCHIECTS_DOMAIN` | `binchitects.com` | Host routed to the studio image |
 | `TLS_CERT_FILE` | `./deploy/tls/fullchain.pem` | Certificate covering both names |
 | `TLS_KEY_FILE` | `./deploy/tls/privkey.pem` | Its private key |
@@ -394,11 +394,11 @@ does not exist. Check `TLS_CERT_FILE` / `TLS_KEY_FILE`, and that the files conta
 both names. Traefik's logs say `error reading certificate`.
 
 **`404 page not found` from Traefik** — the Host does not match
-`ARGUS_DOMAIN` / `BINCHIECTS_DOMAIN`, or the container is not healthy. Check
+`FARZAN_DOMAIN` / `BINCHIECTS_DOMAIN`, or the container is not healthy. Check
 `docker compose ps` and `docker compose logs edge`.
 
 **`502 Bad Gateway` on `/api/...`** — the API is not healthy:
-`docker compose logs api`. The Argus image resolves it by the service name
+`docker compose logs api`. The Farzan Arena image resolves it by the service name
 `api`; keep both on the `internal` network.
 
 **`502` on `binchitects.com`** — the studio image is not healthy. Check

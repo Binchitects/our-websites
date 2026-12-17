@@ -461,7 +461,7 @@ export function Contact() {
                 )}
               </p>
               <a href={SITE.issues} target="_blank" rel="noreferrer noopener" className="arrow-link">
-                {fa ? 'ایشوهای Binchitects/argus' : 'Binchitects/argus issues'}
+                {fa ? 'ایشوهای Binchitects/farzan' : 'Binchitects/farzan issues'}
                 <ArrowUpRight size={12} aria-hidden />
               </a>
             </div>

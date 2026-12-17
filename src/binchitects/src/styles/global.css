@@ -74,7 +74,7 @@
   --faint: #8a827a;
   --orange: #ff3b00;
   --orange-deep: #b52a00;
-  --iris: #1746e0;
+  --iris: #0a7f73;
   --rule: #262523;
   --rule-soft: #1d1c1b;
   --rule-paper: #c9c2b9;
@@ -620,7 +620,7 @@ html[dir='rtl'] .lucide-arrow-up-right {
   border-inline-start: 1px solid var(--rule-paper);
 }
 
-.argus-glyph {
+.farzan-glyph {
   width: clamp(112px, 14vw, 178px);
   height: auto;
 }

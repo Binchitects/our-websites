@@ -53,7 +53,7 @@ describe('Contact', () => {
     await user.type(screen.getByLabelText(/Company/), 'Binchitects')
     await user.type(
       screen.getByLabelText(/Message/),
-      'We would like to run ARGUS on four GPUs inside our own network.',
+      'We would like to run Farzan Arena on four GPUs inside our own network.',
     )
     await user.click(screen.getByLabelText(/I agree to Binchitects/))
     await user.click(screen.getByRole('button', { name: 'Send message' }))
@@ -96,7 +96,7 @@ describe('Contact', () => {
     await user.type(screen.getByLabelText('Email'), 'sara@example.com')
     await user.type(
       screen.getByLabelText(/Message/),
-      'We would like to run ARGUS on four GPUs inside our own network.',
+      'We would like to run Farzan Arena on four GPUs inside our own network.',
     )
     await user.click(screen.getByLabelText(/I agree to Binchitects/))
     await user.click(screen.getByRole('button', { name: 'Send message' }))
@@ -123,7 +123,7 @@ describe('Contact', () => {
     await user.type(screen.getByLabelText('Email'), 'sara@example.com')
     await user.type(
       screen.getByLabelText(/Message/),
-      'We would like to run ARGUS on four GPUs inside our own network.',
+      'We would like to run Farzan Arena on four GPUs inside our own network.',
     )
     await user.click(screen.getByLabelText(/I agree to Binchitects/))
     await user.click(screen.getByRole('button', { name: 'Send message' }))

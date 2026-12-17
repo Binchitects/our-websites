@@ -1,7 +1,5 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Link } from '@/components/ui/LocalLink'
+import { ArrowUpRight } from 'lucide-react'
 
-import { AgentTrace } from '@/components/product/AgentTrace'
 import { CodeArenaPlate } from '@/components/product/CodeArenaPlate'
 import { ArticleOpener } from '@/components/ui/ArticleOpener'
 import { Chapter, ChapterHead } from '@/components/ui/Chapter'
@@ -14,124 +12,72 @@ import { SITE } from '@/lib/site'
 import { usePageSeo } from '@/lib/seo'
 import { useLang } from '@/lib/i18n'
 
-const install = `$ curl -fsSL https://arena.internal/api/downloads/code-arena/install.sh | sh
-$ code-arena login --url https://arena.internal
+const connect = `$ curl -fsSL https://github.com/Binchitects/code-arena/releases/latest/download/install.sh | sh
+$ code-arena login --url https://arena.internal   # asks for your API key
 $ cd your-project && code-arena`
 
-const ideFeatures = [
+const withArena = [
   {
-    title: 'The editor you expect',
-    desc: 'Tabs, breadcrumbs, an Outline and language servers, with a debugger beside them, laid out as VS Code is.',
+    title: 'The same key, the same rights',
+    desc: 'It signs in with the person’s Arena API key. Models come from your gateway, tools from your Arena, and every request is booked to that person’s budget.',
   },
   {
-    title: 'Search and a code index',
-    desc: 'Find a file, a symbol or a phrase — or ask by what the code does. Fewer tokens than grep.',
+    title: 'Chats that follow you',
+    desc: 'A session is synced both ways with the web chat. Memory, skills, checklists and projects are the Arena’s, so the agent and the chat know the same things.',
   },
   {
-    title: 'Git and terminals',
-    desc: 'Branches, changes and real terminals in the same page; the agent runs commands where you can watch.',
+    title: 'Core Intel inside the agent',
+    desc: 'Code search, symbols and documentation packs answer within each person’s own GitLab rights, enforced in SQL.',
   },
   {
-    title: 'Plans, not surprises',
-    desc: 'For long work it plans first and you approve the plan. A step can be undone.',
+    title: 'Arena’s own agents and automations',
+    desc: 'Run and follow the agents built in Agent Studio, and run Arena’s scheduled automations, from the terminal or the IDE.',
   },
   {
-    title: 'Sessions that stay whole',
-    desc: 'Big results are set aside, older ones cleared before summarising, and every earlier message is readable by number.',
+    title: 'Updates from your server',
+    desc: 'Since 8.9 the Arena can be Code Arena’s update server: an admin publishes a version, signed with the stack’s own CA, and developers update from it.',
   },
   {
-    title: 'Work that runs in parallel',
-    desc: 'Steps that wait for nothing run at once; a short Python program can call the tools many times.',
+    title: 'Works without an Arena too',
+    desc: 'Code Arena also runs on its own, with a provider key or a local Ollama or vLLM. It is MIT licensed and has its own site and releases.',
   },
 ]
 
-const plan = [
-  ['Read the plan', 'Steps, files and checks, before a single edit. You approve it.'],
-  ['Ground each step', 'The agent reads the code first; a step that finds nothing stops and says so.'],
-  ['Run the check', 'A test, a build or a linter — the check the step named. Done only when it passes.'],
-  ['Undo, or carry on', 'A step can be undone. A half-done plan is carried into the next session.'],
-]
-
-const selfManaging = [
-  {
-    title: 'One self-contained file',
-    desc: 'A .NET program for Linux, macOS and Windows on Arm. No runtime, no package manager, no dependency tree on the developer’s machine.',
-  },
-  {
-    title: 'Keeps itself current',
-    desc: 'It asks the Arena it is signed in to, once a day, and updates itself from there with size and SHA-256 checked.',
-  },
-  {
-    title: 'Signed by your server',
-    desc: 'The installer checks the build against a list your Arena signed; Windows builds carry Authenticode from the same certificate.',
-  },
-  {
-    title: 'Offline by design',
-    desc: 'It talks only to your Arena and never to the internet. It reports its version so admins can see who runs an old build, and has nowhere else to report.',
-  },
+const withArenaFa = [
+  { title: 'همان کلید، همان اختیارات', desc: 'با کلید API فرد در Arena وارد می‌شود. مدل‌ها از دروازهٔ شما می‌آیند، ابزارها از Arena شما و هر درخواست به بودجهٔ همان فرد ثبت می‌شود.' },
+  { title: 'چت‌هایی که دنبالتان می‌آیند', desc: 'نشست دوطرفه با چت وب هم‌گام است. حافظه، مهارت‌ها، چک‌لیست‌ها و پروژه‌ها از آنِ Arena هستند؛ پس عامل و چت چیزهای یکسانی می‌دانند.' },
+  { title: 'Core Intel داخل عامل', desc: 'جست‌وجوی کد، نمادها و بسته‌های مستندات در محدودهٔ اختیارات GitLab خود هر فرد پاسخ می‌دهند و در SQL اعمال می‌شوند.' },
+  { title: 'عامل‌ها و خودکارسازی‌های Arena', desc: 'عامل‌هایی که در Agent Studio ساخته‌اید و خودکارسازی‌های زمان‌بندی‌شدهٔ Arena را از ترمینال یا IDE اجرا و دنبال کنید.' },
+  { title: 'به‌روزرسانی از سرور خودتان', desc: 'از نسخهٔ ۸.۹ Arena می‌تواند سرور به‌روزرسانی Code Arena باشد: مدیر نسخه‌ای را منتشر می‌کند که با CA خود استک امضا شده و توسعه‌دهندگان از همان به‌روز می‌شوند.' },
+  { title: 'بدون Arena هم کار می‌کند', desc: 'Code Arena مستقل هم اجرا می‌شود، با کلید یک ارائه‌دهنده یا Ollama یا vLLM محلی. مجوزش MIT است و سایت و انتشارهای خودش را دارد.' },
 ]
 
 const faqs = [
   {
-    question: 'Does the model run on the developer’s machine?',
+    question: 'Is Code Arena part of Farzan Arena?',
     answer:
-      'No. Code Arena is the IDE and the agent loop; the model runs in your Arena, on your GPUs, through the same gateway and the same key as the chat. A laptop needs no GPU.',
+      'It began there and is now a program of its own, written in Rust, with its own releases and its own site. It works with every Farzan Arena server from 8.0 on, and it also runs without one.',
   },
   {
-    question: 'Which systems are supported?',
+    question: 'What licence is Code Arena under?',
     answer:
-      'Linux, macOS and Windows, including Windows on Arm. It is one self-contained program with nothing to install, and there is a terminal mode (code-arena chat) for people who do not want the IDE.',
+      'MIT. Farzan Arena, the platform, is AGPL-3.0-only or a commercial licence. The two are separate projects with separate licences.',
   },
   {
-    question: 'What can the agent reach?',
-    answer:
-      'The project folder it was started in, and the Arena tools the person may use — web search, Python in the sandbox, pictures, speech, Argus’s code search, plugins and knowledge — acting as that person, within their rights and budget.',
-  },
-  {
-    question: 'Do we need to open ports to the internet?',
-    answer:
-      'No. The IDE is served from the developer’s own machine, and the program talks out to your Arena only. On an air-gapped network it works the same way.',
+    question: 'Where do I download it?',
+    answer: 'From the Code Arena site or its GitHub releases. Linux, macOS and Windows, on x64 and Arm.',
   },
 ]
-
-
-const ideFeaturesFa = [
-  { title: 'ویرایشگری که انتظارش را دارید', desc: 'تب‌ها، مسیرها، Outline و زبان‌سرورها، با دیباگر کنارشان، همان‌طور که VS Code می‌چیند.' },
-  { title: 'جست‌وجو و نمایهٔ کد', desc: 'فایل، نماد یا عبارت را پیدا کنید — یا بر اساس کاری که کد انجام می‌دهد بپرسید. توکن کمتر از grep.' },
-  { title: 'Git و ترمینال', desc: 'شاخه‌ها، تغییرات و ترمینال‌های واقعی در همان صفحه؛ عامل فرمان‌ها را جایی اجرا می‌کند که ببینید.' },
-  { title: 'برنامه، نه غافلگیری', desc: 'برای کارهای طولانی اول برنامه می‌دهد و شما تأیید می‌کنید. هر گام بازگشت‌پذیر است.' },
-  { title: 'نشست‌هایی که کامل می‌مانند', desc: 'نتایج بزرگ کنار گذاشته می‌شوند، قدیمی‌ترها پیش از خلاصه پاک می‌شوند و هر پیام قبلی با شماره خواندنی است.' },
-  { title: 'کاری که موازی پیش می‌رود', desc: 'گام‌هایی که منتظر چیزی نیستند هم‌زمان اجرا می‌شوند؛ یک برنامهٔ کوتاه Python می‌تواند ابزارها را بارها صدا بزند.' },
-]
-
-const planFa = [
-  ['برنامه را بخوانید', 'گام‌ها، فایل‌ها و بررسی‌ها، پیش از یک ویرایش. شما تأیید می‌کنید.'],
-  ['هر گام را زمین بزنید', 'عامل اول کد را می‌خواند؛ گامی که چیزی پیدا نکند متوقف می‌شود و می‌گوید.'],
-  ['بررسی را اجرا کنید', 'یک تست، build یا linter — همان بررسی که گام نام برده. فقط با قبولی تمام است.'],
-  ['بازگردانید یا ادامه دهید', 'هر گام بازگشت‌پذیر است. برنامهٔ نیمه‌کاره به نشست بعد می‌رسد.'],
-]
-
-const selfManagingFa = [
-  { title: 'یک فایل خودکفا', desc: 'یک برنامهٔ .NET برای Linux، macOS و Windows روی Arm. بدون runtime، بدون package manager، بدون درخت وابستگی روی دستگاه توسعه‌دهنده.' },
-  { title: 'خودش را به‌روز نگه می‌دارد', desc: 'روزی یک‌بار از Arena‌ای که در آن وارد شده می‌پرسد و خودش را از آن‌جا به‌روز می‌کند، با بررسی اندازه و SHA-256.' },
-  { title: 'امضاشده توسط سرور شما', desc: 'نصب‌کننده build را با فهرستی که Arena شما امضا کرده بررسی می‌کند؛ buildهای Windows از همان گواهی Authenticode دارند.' },
-  { title: 'آفلاین به‌صورت طراحی', desc: 'فقط با Arena شما حرف می‌زند و هرگز با اینترنت. نسخه‌اش را گزارش می‌کند تا مدیران ببینند چه کسی build قدیمی دارد؛ جای دیگری برای گزارش ندارد.' },
-]
-
 const faqsFa = [
-  { question: 'آیا مدل روی دستگاه توسعه‌دهنده اجرا می‌شود؟', answer: 'خیر. Code Arena همان IDE و حلقهٔ عامل است؛ مدل در Arena شما، روی GPUهای شما، از همان gateway و همان کلیدی که چت استفاده می‌کند اجرا می‌شود. یک لپ‌تاپ به GPU نیاز ندارد.' },
-  { question: 'کدام سیستم‌ها پشتیبانی می‌شوند؟', answer: 'Linux، macOS و Windows، از جمله Windows روی Arm. یک برنامهٔ خودکفاست که چیزی برای نصب ندارد و یک حالت ترمینال (code-arena chat) برای کسانی دارد که IDE نمی‌خواهند.' },
-  { question: 'عامل به چه چیزی دسترسی دارد؟', answer: 'پوشهٔ پروژه‌ای که در آن شروع شده و ابزارهای Arena‌ای که فرد می‌تواند استفاده کند — جست‌وجوی وب، Python در سندباکس، تصویر، گفتار، جست‌وجوی کد Argus، افزونه‌ها و دانش — با هویت همان فرد، در محدودهٔ اختیارات و بودجه‌اش.' },
-  { question: 'آیا باید پورت‌هایی به اینترنت باز کنیم؟', answer: 'خیر. IDE از دستگاه خود توسعه‌دهنده سرو می‌شود و برنامه فقط به Arena شما وصل می‌شود. در یک شبکهٔ جداافتاده هم همین‌طور کار می‌کند.' },
+  { question: 'آیا Code Arena بخشی از Farzan Arena است؟', answer: 'از همان‌جا آغاز شد و حالا برنامه‌ای مستقل است، نوشته‌شده با Rust، با انتشارها و سایت خودش. با هر سرور Farzan Arena از نسخهٔ ۸.۰ به بعد کار می‌کند و بدون آن هم اجرا می‌شود.' },
+  { question: 'مجوز Code Arena چیست؟', answer: 'MIT. خود پلتفرم Farzan Arena تحت AGPL-3.0-only یا مجوز تجاری است. این دو پروژهٔ جدا با مجوزهای جدا هستند.' },
+  { question: 'از کجا دانلودش کنم؟', answer: 'از سایت Code Arena یا انتشارهای GitHub آن. Linux، macOS و Windows، روی x64 و Arm.' },
 ]
 
+/** On this site Code Arena is the part that belongs to the platform; the product has its own site. */
 export function CodeArena() {
   usePageSeo('/code-arena')
   const fa = useLang() === 'fa'
-  const ide = fa ? ideFeaturesFa : ideFeatures
-  const steps = fa ? planFa : plan
-  const managing = fa ? selfManagingFa : selfManaging
-  const questions = fa ? faqsFa : faqs
 
   return (
     <>
@@ -139,176 +85,85 @@ export function CodeArena() {
         section="Code Arena"
         title={
           <>
-            {fa ? 'کد شما، عامل شما،' : 'Your code, your agent,'}
+            {fa ? 'عامل کدنویسی' : 'The coding agent'}
             <br />
-            <em>{fa ? 'IDE شما.' : 'your IDE.'}</em>
+            <em>{fa ? 'Arena شما.' : 'of your Arena.'}</em>
           </>
         }
         standfirst={
           fa
-            ? 'عاملی کدنویسی که کد موجود در پوشهٔ پروژه را می‌خواند، تغییر می‌دهد و اجرا می‌کند، با یک IDE کامل در مرورگر. فقط با Arena شما حرف می‌زند، پس جایی که اینترنت نیست هم کار می‌کند — با هویت فرد واردشده.'
-            : 'A coding agent that reads, changes and runs the code in a project folder, with a full IDE around it in the browser. It talks only to your Arena, so it works where the internet does not — as the person it is signed in as.'
+            ? 'Code Arena یک برنامه برای ترمینال و یک IDE است که کد پوشهٔ پروژه را می‌خواند، تغییر می‌دهد و اجرا می‌کند. با Farzan Arena شما وارد می‌شود و با هویت همان فرد کار می‌کند. حالا سایت و انتشارهای خودش را دارد.'
+            : 'Code Arena is one program for the terminal and an IDE that reads, changes and runs the code in a project folder. Signed in to your Farzan Arena it works as the person, with their key, their rights and their budget. It now has its own site and releases.'
         }
         actions={[
-          { label: fa ? 'راهنما را بخوانید' : 'Read the manual', href: SITE.codeArenaDocs, external: true, solid: true },
-          { label: fa ? 'پلتفرم را ببینید' : 'See the platform', href: '/platform' },
+          { label: fa ? 'سایت Code Arena' : 'Code Arena’s own site', href: SITE.codeArenaSite, external: true, solid: true },
+          { label: fa ? 'کد منبع' : 'Source on GitHub', href: SITE.codeArenaRepo, external: true },
         ]}
         aside={
           <>
             <p className="micro micro-ink">{fa ? 'نسخهٔ کوتاه' : 'The short version'}</p>
             <ul className="mini-list" style={{ marginTop: '10px' }}>
-              <li>{fa ? 'یک فایل خودکفا، نصب با یک خط' : 'One self-contained file, installed in one line'}</li>
-              <li>Linux، macOS و Windows روی Arm</li>
-              <li>{fa ? 'امضاشده توسط CA خود Arena شما' : 'Signed by your Arena’s own CA'}</li>
-              <li>{fa ? 'کار در شبکه‌ای بدون راه خروج' : 'Works on a network with no way out'}</li>
+              <li>{fa ? 'نوشته‌شده با Rust، مجوز MIT' : 'Written in Rust, MIT licensed'}</li>
+              <li>{fa ? 'Linux، macOS و Windows' : 'Linux, macOS and Windows'}</li>
+              <li>{fa ? 'با Arena ۸.۰ و بعدتر کار می‌کند' : 'Works with Arena 8.0 and later'}</li>
+              <li>{fa ? 'بدون Arena هم اجرا می‌شود' : 'Runs without an Arena too'}</li>
             </ul>
           </>
         }
       />
 
-      <Chapter number="01" label={fa ? 'IDE' : 'The IDE'}>
+      <Chapter number="01" label={fa ? 'با Arena' : 'With Arena'}>
         <ChapterHead
-          title={fa ? 'IDE‌ای که می‌شناسید، حول عاملی که کارش را نشان می‌دهد.' : 'An IDE you already know, around an agent that shows its work.'}
+          title={fa ? 'یک ورود، یک بودجه، یک حافظه.' : 'One sign-in, one budget, one memory.'}
           standfirst={
             fa
-              ? 'چیز تازه‌ای برای یاد گرفتن نیست: پوشه، ویرایشگر، جست‌وجو، git، ترمینال و دیباگر همان‌جایی هستند که انتظار دارید. تازگی این است که عامل کنارشان داخل شبکهٔ شماست، با اختیارات خودتان.'
-              : 'Nothing new to learn: the folder, the editor, search, git, terminals and the debugger are where you expect them. What is new is that the agent beside them is inside your network, with your rights.'
+              ? 'وقتی Code Arena به Farzan Arena وصل است، چیزهایی را دارد که یک عامل مستقل ندارد: هویت، حافظه و نمایهٔ کدی که اختیارات هر فرد را می‌شناسد.'
+              : 'Connected to Farzan Arena, Code Arena has what a stand-alone agent does not: an identity, a memory, and a code index that knows each person’s rights.'
           }
         />
-
         <Plate
           figure={fa ? 'شکل ۰۳' : 'FIG. 03'}
           caption={
             fa
-              ? 'یک نشست از برنامه تا بررسی: یک خط تغییرکرده، بررسی‌ای که قبول شد و نشستی که هنوز با چت وب هم‌گام است.'
-              : 'A session from the plan to the check: one changed line, the check that passed, and the session still synced with the web chat.'
+              ? 'نمونه‌ای از یک نشست: یک خط تغییرکرده و بررسی‌ای که قبول شد.'
+              : 'An example session: one changed line and the check that passed.'
           }
         >
           <CodeArenaPlate />
         </Plate>
-
         <div className="mt-l">
-          <IndexList items={ide} />
+          <IndexList items={fa ? withArenaFa : withArena} />
         </div>
-      </Chapter>
-
-      <Chapter number="02" label={fa ? 'عامل' : 'The agent'}>
-        <ChapterHead
-          title={fa ? 'اول برنامه می‌دهد، بعد هر گام را اثبات می‌کند.' : 'It plans first, then proves each step.'}
-          standfirst={
-            fa
-              ? 'کار طولانی مستقیم به ویرایش نمی‌رسد. عامل برنامه‌ای می‌نویسد، شما تأییدش می‌کنید و هر گام در کد زمین می‌شود و فقط با قبولی بررسی‌اش تمام است.'
-              : 'Long work does not go straight to an edit. The agent writes a plan, you approve it, and each step is grounded in the code and done only once its check passes.'
-          }
-        />
-
-        <Plate
-          figure={fa ? 'شکل ۰۵' : 'FIG. 05'}
-          caption={
-            fa
-              ? 'رد یک نشست: برنامه‌ای که تأیید می‌کنید، هر گام زمین‌خورده در کد، بررسی‌ای که باید قبول شود و مسیر تعمیر اگر نشد. هر گام بازگشت‌پذیر است.'
-              : 'The trace of one session: a plan you approve, each step grounded in the code, a check that must pass, and a repair path if it does not. A step can be undone.'
-          }
-        >
-          <AgentTrace />
-        </Plate>
-
         <div className="spread spread-start mt-l">
-          <div className="runbook">
-            {steps.map(([title, body], index) => (
-              <div key={title} className="runbook-step">
-                <span className="runbook-num">{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <figure className="quote">
-            <blockquote>
-              {fa
-                ? 'نشست بعدی برنامهٔ نیمه‌کاره را با خود می‌برد. هیچ‌کس چون روز تمام شد از صفر شروع نمی‌کند.'
-                : 'The next session carries a half-done plan on. Nobody starts again because the day ended.'}
-            </blockquote>
-            <figcaption>{fa ? '— راهنمای Code Arena' : '— The Code Arena manual'}</figcaption>
-          </figure>
-        </div>
-      </Chapter>
-
-      <Chapter number="03" label={fa ? 'یک فایل' : 'One file'}>
-        <ChapterHead
-          title={fa ? 'یک فایل، و خودش را نگه می‌دارد.' : 'One file, and it looks after itself.'}
-          standfirst={
-            fa
-              ? 'روی دستگاه توسعه‌دهنده چیزی برای نصب نیست جز برنامه، و چیزی برای به‌روز نگه داشتن دستی. Arena buildها را سرو می‌کند؛ برنامه آن‌ها را می‌گیرد.'
-              : 'There is nothing to install on a developer’s machine but the program, and nothing to keep current by hand. The Arena serves the builds; the program takes them.'
-          }
-          action={
-            <a href={SITE.codeArenaDocs} target="_blank" rel="noreferrer noopener" className="arrow-link">
-              {fa ? 'راهنمای Code Arena' : 'The Code Arena manual'}
-              <ArrowUpRight size={13} aria-hidden />
-            </a>
-          }
-        />
-
-        <IndexList items={managing} />
-
-        <div className="spread spread-start mt-l">
-          <CodeBlock code={install} label={fa ? 'از Arena خودتان' : 'from your own Arena'} />
+          <CodeBlock code={connect} label={fa ? 'نصب و ورود' : 'install and sign in'} />
           <div>
             <div className="subhead">
-              <h3>{fa ? 'Windows، Arm و یک CA خصوصی' : 'Windows, Arm and a private CA'}</h3>
-              <span className="micro">{fa ? 'امضاشده، فهرست‌شده، بررسی‌شده' : 'Signed, listed, checked'}</span>
+              <h3>{fa ? 'همه‌چیز دربارهٔ Code Arena' : 'Everything about Code Arena'}</h3>
             </div>
             <p className="body">
               {fa
-                ? 'نصب‌کننده build را با فهرست SHA-256 امضاشدهٔ Arena شما بررسی می‌کند. buildهای Windows از همان گواهی Authenticode دارند، بنابراین SmartScreen نام ناشر را می‌گوید. CODE_ARENA_DIR آن را جای دیگری می‌گذارد؛ CODE_ARENA_CA به یک CA خصوصی اعتماد می‌کند.'
-                : 'The installer checks the build against the SHA-256 list your Arena signed. The Windows builds carry Authenticode from the same certificate, so SmartScreen names the publisher. CODE_ARENA_DIR puts it elsewhere; CODE_ARENA_CA trusts a private CA.'}
+                ? 'ویژگی‌ها، نصب، امنیت و وضعیت پروژه در سایت خود Code Arena آمده است.'
+                : 'Features, install, security and the project’s honest status are on Code Arena’s own site.'}
             </p>
             <div className="row mt-s">
-              <Link to="/contact" className="arrow-link">
-                {fa ? 'درخواست یک معرفی کامل' : 'Ask for a walkthrough'}
-                <ArrowRight size={13} aria-hidden />
-              </Link>
+              <a href={SITE.codeArenaSite} target="_blank" rel="noreferrer noopener" className="arrow-link">
+                code-arena.binchitects.com
+                <ArrowUpRight size={13} aria-hidden />
+              </a>
             </div>
           </div>
         </div>
       </Chapter>
 
-      <Chapter number="04" label={fa ? 'پرسش‌ها' : 'Questions'}>
+      <Chapter number="02" label={fa ? 'پرسش‌ها' : 'Questions'}>
         <ChapterHead
           title={fa ? 'پیش از نصب.' : 'Before you install it.'}
-          standfirst={fa ? 'پرسش‌هایی که یک توسعه‌دهنده و یک بازبین امنیتی اول می‌پرسند.' : 'The questions a developer and a security reviewer ask first.'}
-          action={
-            <a href={SITE.codeArenaDocs} target="_blank" rel="noreferrer noopener" className="arrow-link">
-              {fa ? 'راهنما را بخوانید' : 'Read the manual'}
-              <ArrowUpRight size={13} aria-hidden />
-            </a>
-          }
+          standfirst={fa ? 'کوتاه و روشن.' : 'Short and plain.'}
         />
-        <Faq items={questions} />
+        <Faq items={fa ? faqsFa : faqs} />
       </Chapter>
 
-      <CtaBand
-        title={
-          fa ? (
-            <>
-              به هر توسعه‌دهنده <em>همان عامل</em> را بدهید.
-            </>
-          ) : (
-            <>
-              Give every developer <em>the same agent.</em>
-            </>
-          )
-        }
-        lead={
-          fa
-            ? 'یک Arena، یک کلید برای هر فرد، یک عامل که داخل شبکهٔ شما کار می‌کند. می‌توانیم یک معرفی کامل روی مخزن خودتان ترتیب دهیم.'
-            : 'One Arena, one key for each person, one agent that works inside your network. We can set up a walkthrough on your own repository.'
-        }
-      />
+      <CtaBand />
     </>
   )
 }

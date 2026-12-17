@@ -46,8 +46,8 @@ export function LicenceChapter() {
         title={fa ? 'اجرای آزاد. تجاری وقتی AGPL جواب نمی‌دهد.' : 'Free to run. Commercial when the AGPL does not fit.'}
         standfirst={
           fa
-            ? 'Argus Arena دو مجوزی است. می‌توانید تحت AGPL-3.0-only از آن استفاده کنید یا مجوز تجاری بگیرید که تعهداتش را با شرایط توافق‌شده جایگزین می‌کند — مثلاً وقتی آن را به‌عنوان سرویس به دیگران ارائه می‌دهید.'
-            : 'Argus Arena is dual-licensed. You can use it under the AGPL-3.0-only, or take a commercial licence that replaces its obligations with the terms we agree — for example when you offer it to others as a service.'
+            ? 'Farzan Arena دو مجوزی است. می‌توانید تحت AGPL-3.0-only از آن استفاده کنید یا مجوز تجاری بگیرید که تعهداتش را با شرایط توافق‌شده جایگزین می‌کند — مثلاً وقتی آن را به‌عنوان سرویس به دیگران ارائه می‌دهید.'
+            : 'Farzan Arena is dual-licensed. You can use it under the AGPL-3.0-only, or take a commercial licence that replaces its obligations with the terms we agree — for example when you offer it to others as a service.'
         }
       />
 
@@ -113,10 +113,19 @@ export function LicenceChapter() {
       </div>
 
       <p className="note mt-s">
+        <strong>{fa ? 'حق‌امتیاز.' : 'Royalties.'}</strong>
+        {fa
+          ? ' مجوز تجاری برای فروش محصول یا خدمتی است که Farzan Arena را در بر دارد یا از آن مشتق شده: ۱۵٪ از فروش ناخالص تجمعی تا ۵۰۰٬۰۰۰ دلار، ۱۰٪ تا ۲٬۰۰۰٬۰۰۰ دلار و ۵٪ بیش از آن. برای هر مجوز تجاری که از ۲۷ نوامبر ۲۰۲۶ امضا شود برقرار است.'
+          : ' The commercial licence is for selling a product or service that includes or derives from Farzan Arena: 15% of cumulative gross sales up to $500,000, 10% from $500,000 to $2,000,000 and 5% above that, for every licence signed from 27 November 2026. '}
+        <a href={SITE.commercialLicence} target="_blank" rel="noreferrer noopener" className="text-link">
+          COMMERCIAL-LICENSE.md ↗
+        </a>
+      </p>
+      <p className="note mt-s">
         <strong>{fa ? 'این مشاورهٔ حقوقی نیست.' : 'Not legal advice.'}</strong>
         {fa
-          ? ' این صفحه مجوز را توضیح می‌دهد؛ فایل LICENSING.md در مخزن مرجع است. نام‌های Argus Arena، Argus و Code Arena علامت‌های تجاری Binchitects هستند.'
-          : ' This page explains the licensing; LICENSING.md in the repository is the reference. The names Argus Arena, Argus and Code Arena are trademarks of Binchitects.'}
+          ? ' این صفحه مجوز را توضیح می‌دهد؛ فایل LICENSING.md در مخزن مرجع است. نام‌های Farzan Arena، Core Intel و Code Arena علامت‌های تجاری Binchitects هستند.'
+          : ' This page explains the licensing; LICENSING.md in the repository is the reference. The names Farzan Arena, Core Intel and Code Arena are trademarks of Binchitects.'}
       </p>
     </Chapter>
   )

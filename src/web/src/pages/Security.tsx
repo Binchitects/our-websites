@@ -34,7 +34,7 @@ const controls = [
   },
   {
     title: 'What is kept apart',
-    desc: 'Argus filters every query to the caller’s GitLab rights in SQL. Sandboxes hold many people at once. Tools run as the person, never above them, and every request to a model is in the ledger.',
+    desc: 'Core Intel filters every query to the caller’s GitLab rights in SQL. Sandboxes hold many people at once. Tools run as the person, never above them, and every request to a model is in the ledger.',
   },
   {
     title: 'What can be proved',
@@ -92,7 +92,7 @@ const faqs = [
   {
     question: 'Is the stack itself certified?',
     answer:
-      'No. Certification is an audit of your organisation and its controls, not a property of software. What ARGUS gives you is the mapped controls, the checks that keep them, and the evidence an auditor asks for — so the audit is a review of what you already have.',
+      'No. Certification is an audit of your organisation and its controls, not a property of software. What Farzan Arena gives you is the mapped controls, the checks that keep them, and the evidence an auditor asks for — so the audit is a review of what you already have.',
   },
   {
     question: 'Do you see our data?',
@@ -128,7 +128,7 @@ const frameworksFa = [
 const controlsFa = [
   { title: 'چه کسی وارد می‌شود', desc: 'SSO روی OIDC یا SAML، LDAP و ورود دو مرحله‌ای. هر فرد کلید خودش را دارد، با محدودیت‌ها، اختیارات مدل و بودجهٔ خودش. گروه‌ها تعیین می‌کنند یک تیم از کدام مدل‌ها و ابزارها استفاده کند.' },
   { title: 'چه چیزی می‌تواند برسد', desc: 'Traefik تنها راه ورود است. فهرست‌های مجاز و مسدود آدرس‌ها و بازه‌ها — IPv4 و IPv6، با توضیح — پیش از هر درخواست به هر میزبان بررسی می‌شوند و فهرستی که مدیر ذخیره‌کننده را بیرون کند رد می‌شود.' },
-  { title: 'چه چیزی جدا نگه داشته می‌شود', desc: 'Argus هر پرسش را در SQL به اختیارات GitLab پرسشگر محدود می‌کند. سندباکس‌ها هم‌زمان چند نفر را نگه می‌دارند. ابزارها با هویت فرد اجرا می‌شوند، نه بالاتر از او، و هر درخواست به مدل در دفتر ثبت است.' },
+  { title: 'چه چیزی جدا نگه داشته می‌شود', desc: 'Core Intel هر پرسش را در SQL به اختیارات GitLab پرسشگر محدود می‌کند. سندباکس‌ها هم‌زمان چند نفر را نگه می‌دارند. ابزارها با هویت فرد اجرا می‌شوند، نه بالاتر از او، و هر درخواست به مدل در دفتر ثبت است.' },
   { title: 'چه چیزی قابل اثبات است', desc: 'گزارش ممیزی‌ای که کسی پنهانی تغییرش نمی‌دهد، گزارش prompt پشت مجوز اختصاصی، کنترل‌های بررسی‌شده به‌صورت زنده و شواهد هرکدام در یک دانلود.' },
 ]
 
@@ -149,7 +149,7 @@ const deploymentFa = [
 ]
 
 const faqsFa = [
-  { question: 'آیا خود استک گواهی‌نامه دارد؟', answer: 'خیر. گواهی‌نامه ممیزی سازمان و کنترل‌های شماست، نه ویژگی نرم‌افزار. آنچه ARGUS می‌دهد کنترل‌های نقشه‌برداری‌شده، بررسی‌هایی که نگهشان می‌دارند و شواهدی است که ممیز می‌خواهد — پس ممیزی بازبینی چیزی است که همین حالا دارید.' },
+  { question: 'آیا خود استک گواهی‌نامه دارد؟', answer: 'خیر. گواهی‌نامه ممیزی سازمان و کنترل‌های شماست، نه ویژگی نرم‌افزار. آنچه Farzan Arena می‌دهد کنترل‌های نقشه‌برداری‌شده، بررسی‌هایی که نگهشان می‌دارند و شواهدی است که ممیز می‌خواهد — پس ممیزی بازبینی چیزی است که همین حالا دارید.' },
   { question: 'آیا شما دادهٔ ما را می‌بینید؟', answer: 'خیر. هیچ ابر فروشنده‌ای در مسیر نیست: مدل‌ها، نمایه، پایگاه‌داده و گزارش ممیزی روی سخت‌افزار شما اجرا می‌شوند. تنها چیزی که از شبکه‌تان بیرون می‌رود همان است که پیکربندی می‌کنید — یک ارائه‌دهندهٔ جست‌وجوی وب یا GitLabی که خودتان میزبانی می‌کنید — و عامل مرورگر را می‌توان به سایت‌هایی که نام می‌برید محدود کرد.' },
   { question: 'ممیز واقعاً چه چیزی دریافت می‌کند؟', answer: 'مجموعهٔ کنترل‌ها و بررسی‌های زنده‌اش، گزارش ممیزی، گزارش prompt در جایی که مجاز است و نقشه‌برداری چارچوب — بند‌به‌بند — با کل مجموعهٔ شواهد که یک‌جا دانلود می‌شود.' },
   { question: 'آیا می‌توانیم بدون اینترنت اجرا کنیم؟', answer: 'بله. نصب‌کنندهٔ آفلاین همهٔ ایمیج‌ها و برنامه را در یک فایل دارد، فقط قابلیت‌هایی را نصب می‌کند که انتخاب کنید و در زمان نصب به registry نیاز ندارد. مدل‌ها کپی می‌شوند یا یک‌بار وقتی اجازه دهید دریافت می‌شوند.' },
@@ -242,8 +242,8 @@ export function Security() {
         <p className="note mt-s">
           <strong>{fa ? 'نقشه‌برداری گواهی نیست.' : 'A mapping is not a certificate.'}</strong>
           {fa
-            ? ' ممیز شما سازمان را گواهی می‌کند؛ ARGUS کنترل‌ها، بررسی‌ها و شواهد را برای بازبینی در اختیارش می‌گذارد.'
-            : ' Your auditor certifies your organisation; ARGUS gives them the controls, the checks and the evidence to review.'}
+            ? ' ممیز شما سازمان را گواهی می‌کند؛ Farzan Arena کنترل‌ها، بررسی‌ها و شواهد را برای بازبینی در اختیارش می‌گذارد.'
+            : ' Your auditor certifies your organisation; Farzan Arena gives them the controls, the checks and the evidence to review.'}
         </p>
       </Chapter>
 

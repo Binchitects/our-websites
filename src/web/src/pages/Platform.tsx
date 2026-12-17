@@ -14,8 +14,8 @@ import { useLang } from '@/lib/i18n'
 
 const oneSignIn = [
   'A chat with thinking levels and files',
-  'Code Arena: the agent and the browser IDE',
-  'Argus: the code index over MCP',
+  'Code Arena: the coding agent and its IDE',
+  'Core Intel: the code index over MCP',
   'Studio for pictures, voices and 3D',
   'Meetings with minutes and actions',
   'Agents and apps built in Studio',
@@ -25,8 +25,8 @@ const oneSignIn = [
 
 const oneSignInFa = [
   'چتی با سطح‌های تفکر و فایل‌ها',
-  'Code Arena: عامل و IDE مرورگری',
-  'Argus: نمایهٔ کد روی MCP',
+  'Code Arena: عامل کدنویسی و IDE آن',
+  'Core Intel: نمایهٔ کد روی MCP',
   'استودیو برای تصویر، صدا و سه‌بعدی',
   'جلسه‌ها با صورت‌جلسه و کارهای بعدی',
   'عامل‌ها و برنامه‌های ساخته‌شده در استودیو',
@@ -96,8 +96,8 @@ export function Platform() {
           title={fa ? 'استکی که می‌توانید برای ممیز توضیح دهید.' : 'A stack you can explain to an auditor.'}
           standfirst={
             fa
-              ? 'یک برنامه و API با .NET 10 و یک وب‌اپ React، پشت Traefik. API دفتر، کلیدها، اختیارات و گزارش ممیزی را نگه می‌دارد. GPUهای شما مدل‌ها را از طریق یک gateway اجرا می‌کنند. Argus با یک توکن فقط‌خواندنی GitLab را آینه می‌کند.'
-              : 'A .NET 10 app and API with a React web app, behind Traefik. The API keeps the ledger, the keys, the rights and the audit log. Your GPUs run the models through a gateway. Argus mirrors GitLab with a read-only token.'
+              ? 'یک برنامه و API با .NET 10 و یک وب‌اپ React، پشت Traefik. API دفتر، کلیدها، اختیارات و گزارش ممیزی را نگه می‌دارد. GPUهای شما مدل‌ها را از طریق یک gateway اجرا می‌کنند. Core Intel با یک توکن فقط‌خواندنی GitLab را آینه می‌کند.'
+              : 'A .NET 10 app and API with a React web app, behind Traefik. The API keeps the ledger, the keys, the rights and the audit log. Your GPUs run the models through a gateway. Core Intel mirrors GitLab with a read-only token.'
           }
           action={
             <a href={SITE.architecture} target="_blank" rel="noreferrer noopener" className="arrow-link">

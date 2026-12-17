@@ -43,7 +43,7 @@ export function Privacy() {
             {fa
               ? 'این سایت هیچ کوکی تبلیغاتی یا تحلیلی نمی‌گذارد و هیچ ردیاب شخص ثالثی بار نمی‌کند. فونت‌های رابط از همین سایت سرو می‌شوند، نه از یک شبکهٔ فونت. تنها چیزی که در مرورگر شما می‌ماند انتخاب پوسته است، در local storage، با کلید '
               : 'This site sets no advertising or analytics cookies and loads no third-party tracker. The interface fonts are served from this site, not a font network. The only thing kept in your browser is your theme choice, in local storage, under '}
-            <code>argus-theme</code>
+            <code>farzan-theme</code>
             {fa ? '. هر زمان می‌توانید پاکش کنید.' : '. You can clear it at any time.'}
           </p>
 

@@ -38,16 +38,16 @@ repository can do is remove every technical reason a page would rank badly.
 Do these once, in this order:
 
 1. **Choose one canonical origin per site.** Use
-   `https://argus.binchitects.com` and `https://binchitects.com`. Do not serve
+   `https://farzan.binchitects.com` and `https://binchitects.com`. Do not serve
    the same content on `www` or over HTTP without a 301 to the canonical host.
 2. **Verify both properties in [Google Search Console](https://search.google.com/search-console).**
    A **Domain property** for `binchitects.com` covers the apex and all
-   subdomains, including `argus.binchitects.com`. Add the DNS TXT record
-   Cloudflare gives you. Verify the property for `argus.binchitects.com` as well
+   subdomains, including `farzan.binchitects.com`. Add the DNS TXT record
+   Cloudflare gives you. Verify the property for `farzan.binchitects.com` as well
    if you want per-host reporting.
 3. **Submit both sitemaps** under the verified property:
    - `https://binchitects.com/sitemap.xml`
-   - `https://argus.binchitects.com/sitemap.xml`
+   - `https://farzan.binchitects.com/sitemap.xml`
 4. **Inspect the home pages and the five product pages** with URL Inspection →
    *Request indexing*. Do this after the Cloudflare cache is purged and the new
    deployment is live. Do not request the same URL every day; let Google crawl.
@@ -55,12 +55,12 @@ Do these once, in this order:
    deploy, then open the pages in a private window and confirm the new HTML.
 6. **Check the status codes** with curl, from outside the server:
    ```bash
-   curl -sI https://argus.binchitects.com/ | head -1                       # 200
-   curl -sI https://argus.binchitects.com/fa | head -1                    # 200
-   curl -sI https://argus.binchitects.com/not-a-page | head -1            # 404
+   curl -sI https://farzan.binchitects.com/ | head -1                       # 200
+   curl -sI https://farzan.binchitects.com/fa | head -1                    # 200
+   curl -sI https://farzan.binchitects.com/not-a-page | head -1            # 404
    curl -sI https://binchitects.com/not-a-page | head -1                  # 404
-   curl -s https://argus.binchitects.com/robots.txt
-   curl -s https://argus.binchitects.com/sitemap.xml | head
+   curl -s https://farzan.binchitects.com/robots.txt
+   curl -s https://farzan.binchitects.com/sitemap.xml | head
    ```
 7. **Validate the structured data** with the
    [Rich Results Test](https://search.google.com/test/rich-results) and fix
@@ -83,10 +83,11 @@ One page should own one intent. The pages already map to these clusters:
 | `/` | self-hosted AI platform, private AI platform | پلتفرم هوش مصنوعی خودمیزبان، هوش مصنوعی خصوصی |
 | `/platform` | AI platform for teams, on-prem AI | پلتفرم هوش مصنوعی سازمانی، هوش مصنوعی درون شبکه |
 | `/code-arena` | self-hosted coding agent, AI IDE | عامل کدنویسی خودمیزبان، IDE هوش مصنوعی |
-| `/argus` | code index MCP, codebase RAG | نمایهٔ کد، جست‌وجوی معنایی کد |
+| `/core-intel` | code index MCP, codebase RAG | نمایهٔ کد، جست‌وجوی معنایی کد |
 | `/security` | AI compliance evidence, ISO 42001 | انطباق هوش مصنوعی، شواهد ممیزی |
-| `/brand` | Argus Arena brand | برند Argus Arena |
-| `/changelog` | Argus Arena release notes | تغییرات Argus Arena |
+| `/brand` | Farzan Arena brand | برند Farzan Arena |
+| `/changelog` | Farzan Arena release notes | تغییرات Farzan Arena |
+| `code-arena.binchitects.com` | open-source coding agent, terminal AI IDE | عامل کدنویسی متن‌باز، IDE هوش مصنوعی |
 | `binchitects.com` | open-source studio, Binchitects | استودیوی متن‌باز، Binchitects |
 
 Use those phrases in the **title, the first paragraph, the H1 and the internal
@@ -97,7 +98,7 @@ people; keep it that way.
 
 Technical SEO gets you eligible. Links and usefulness get you ranked.
 
-- **Write the comparison pages people search for.** “Argus Arena vs. a cloud
+- **Write the comparison pages people search for.** “Farzan Arena vs. a cloud
   assistant”, “self-hosted AI on one GPU”, “MCP code index setup” — real
   answers, not landing-page copy.
 - **Publish benchmarks and architecture notes.** An article with the actual

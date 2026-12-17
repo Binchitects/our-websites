@@ -10,7 +10,7 @@ export function App() {
         <Route index element={<Page key="Home" name="Home" />} />
         <Route path="platform" element={<Page key="Platform" name="Platform" />} />
         <Route path="code-arena" element={<Page key="CodeArena" name="CodeArena" />} />
-        <Route path="argus" element={<Page key="ArgusPage" name="ArgusPage" />} />
+        <Route path="core-intel" element={<Page key="GraphPage" name="GraphPage" />} />
         <Route path="security" element={<Page key="Security" name="Security" />} />
         <Route path="changelog" element={<Page key="Changelog" name="Changelog" />} />
         <Route path="contact" element={<Page key="Contact" name="Contact" />} />
@@ -20,7 +20,7 @@ export function App() {
         <Route path="fa" element={<Page key="Home" name="Home" />} />
         <Route path="fa/platform" element={<Page key="Platform" name="Platform" />} />
         <Route path="fa/code-arena" element={<Page key="CodeArena" name="CodeArena" />} />
-        <Route path="fa/argus" element={<Page key="ArgusPage" name="ArgusPage" />} />
+        <Route path="fa/core-intel" element={<Page key="GraphPage" name="GraphPage" />} />
         <Route path="fa/security" element={<Page key="Security" name="Security" />} />
         <Route path="fa/changelog" element={<Page key="Changelog" name="Changelog" />} />
         <Route path="fa/contact" element={<Page key="Contact" name="Contact" />} />

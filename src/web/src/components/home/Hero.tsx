@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '@/components/ui/LocalLink'
 
-import { ArgusSealFigure } from '@/components/brand/ArgusSeal'
+import { FarzanSealFigure } from '@/components/brand/FarzanSeal'
 import { Spectrum } from '@/components/ui/Spectrum'
 import { SITE } from '@/lib/site'
 import { useLang } from '@/lib/i18n'
@@ -14,7 +14,7 @@ export function Hero() {
     <section className="hero">
       <div className="shell">
         <div className="hero-dateline dateline">
-          <span className="dateline-strong">Argus Arena</span>
+          <span className="dateline-strong">Farzan Arena</span>
           <span className="dot-sep">/</span>
           <span>{fa ? 'پلتفرم هوش مصنوعی خودمیزبان' : 'Self-hosted AI platform'}</span>
           <span className="dot-sep dateline-hide">/</span>
@@ -32,8 +32,8 @@ export function Hero() {
             </h1>
             <p className="hero-lead">
               {fa
-                ? 'Argus Arena پلتفرم هوش مصنوعی‌ای است که خودتان اجرا می‌کنید: چت، عامل کدنویسی Code Arena، نمایهٔ کد متکی بر GitLab شما، استودیو، جلسه‌ها، عامل‌ها — و شواهدی که ممیز می‌خواهد.'
-                : 'Argus Arena is the AI platform you run yourself: a chat, Code Arena’s coding agent, a code index grounded in your GitLab, a studio, meetings, agents — and the evidence an auditor asks for.'}
+                ? 'Farzan Arena پلتفرم هوش مصنوعی‌ای است که خودتان اجرا می‌کنید: چت، عامل کدنویسی Code Arena، Core Intel، نمایهٔ کد متکی بر GitLab شما، استودیو، جلسه‌ها، عامل‌ها — و شواهدی که ممیز می‌خواهد.'
+                : 'Farzan Arena is the AI platform you run yourself: a chat, Code Arena’s coding agent, Core Intel, a code index grounded in your GitLab, a studio, meetings, agents — and the evidence an auditor asks for.'}
             </p>
             <div className="hero-actions">
               <a
@@ -59,7 +59,7 @@ export function Hero() {
             </div>
           </div>
 
-          <ArgusSealFigure />
+          <FarzanSealFigure />
         </div>
 
         <div className="hero-foot">

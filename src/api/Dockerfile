@@ -21,8 +21,8 @@ ENV ASPNETCORE_HTTP_PORTS=8080 \
     DOTNET_EnableDiagnostics=0
 
 # No shell tools are added: the app is also its own health check.
-RUN groupadd --gid 10001 argus \
- && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin argus \
+RUN groupadd --gid 10001 farzan \
+ && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin farzan \
  && mkdir -p /data \
  && chown -R 10001:10001 /data
 

@@ -14,7 +14,7 @@ hydration; `entry-server.tsx` preloads every page for the prerender pass.
 **Language and page data split.** The old shared `content.ts` pulled every
 route's copy and every icon into the initial chunk because the header imported
 it. It is now split into `lib/site.ts`, `lib/content/home.ts`,
-`lib/content/platform.ts`, `lib/content/argus.ts`, `lib/content/faq.ts` and
+`lib/content/platform.ts`, `lib/content/graph.ts`, `lib/content/faq.ts` and
 `lib/content/contact.ts`. The home page no longer downloads the Platform,
 Contact or icon payload.
 
@@ -25,7 +25,7 @@ viewport meta, before the inline sheet, so the two faces start downloading at
 the first bytes of the document. Lighthouse now reports no render-blocking
 requests at all.
 
-**Hydration is deprioritised.** The Argus prerender marks the module script and
+**Hydration is deprioritised.** The Farzan Arena prerender marks the module script and
 its `modulepreload` links `fetchpriority="low"`. The document, CSS and fonts get
 the first bandwidth; the HTML is already interactive as links and text, and the
 React handlers arrive shortly after. This is what moved FCP from 1.7 s to
@@ -60,19 +60,19 @@ simulated slow 4G. These are lab numbers, not field data.
 
 | Page | Performance | Accessibility | Best practices | SEO | FCP | LCP | CLS | Transfer |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Argus, English | 98 | 100 | 100 | 100 | 1.6 s | 2.2 s | 0 | 272 KiB |
-| Argus, Persian | 98 | 100 | 100 | 100 | 1.4 s | 2.4 s | 0 | 284 KiB |
+| Farzan Arena, English | 98 | 100 | 100 | 100 | 1.6 s | 2.2 s | 0 | 272 KiB |
+| Farzan Arena, Persian | 98 | 100 | 100 | 100 | 1.4 s | 2.4 s | 0 | 284 KiB |
 | Studio, English | 100 | 100 | 100 | 100 | 1.4 s | 1.7 s | 0 | 182 KiB |
 | Studio, Persian | 99 | 100 | 100 | 100 | 1.4 s | 1.8 s | 0 | 191 KiB |
 
 Both sites score **1.0** on `render-blocking-resources` and
-`uses-long-cache-ttl` in Lighthouse. The remaining Argus LCP gap is the webfont
+`uses-long-cache-ttl` in Lighthouse. The remaining Farzan Arena LCP gap is the webfont
 swap: FCP lands at 1.4–1.6 s, then the variable body face finishes and repaints
 the hero text. The alternative is `font-display: optional`, which
 would keep a system fallback on slow first visits; that trade is not taken here.
 
 
-Before this round the Argus English transfer was about 365 KiB and LCP 2.8 s;
+Before this round the Farzan Arena English transfer was about 365 KiB and LCP 2.8 s;
 the studio was 251 KiB. The remaining payload is the React runtime, the home
 chunk and the two preloaded font faces.
 
@@ -85,7 +85,7 @@ cd ../..
 docker compose build web binchitects
 docker compose up -d web binchitects
 
-npx lighthouse@12 https://argus.localhost:9443/ \
+npx lighthouse@12 https://farzan.localhost:9443/ \
   --form-factor=mobile --screenEmulation.mobile \
   --throttling-method=simulate \
   --chrome-flags='--headless=new --no-sandbox --ignore-certificate-errors' \

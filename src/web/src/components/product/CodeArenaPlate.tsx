@@ -20,7 +20,7 @@ export function CodeArenaPlate() {
   return (
     <div className="ide">
       <div className="ide-head">
-        <span>Code Arena / project argus</span>
+        <span>Code Arena / project farzan</span>
         <span>
           <span className="ide-dot" />
           plan approved
@@ -29,7 +29,7 @@ export function CodeArenaPlate() {
 
       <div className="ide-body">
         <div className="ide-tree" aria-hidden>
-          <div className="root">argus/</div>
+          <div className="root">farzan/</div>
           <div className="folder">gateway/</div>
           <div className="file active">limiter.go</div>
           <div className="file">limiter_test.go</div>

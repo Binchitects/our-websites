@@ -28,7 +28,7 @@ public sealed class ReleaseFeed(
     IOptions<SiteOptions> options,
     ILogger<ReleaseFeed> logger)
 {
-    private const string Repository = "Binchitects/argus";
+    private const string Repository = "Binchitects/farzan";
     private static readonly TimeSpan CacheFor = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan RetryAfterFailure = TimeSpan.FromMinutes(1);
 
@@ -38,29 +38,29 @@ public sealed class ReleaseFeed(
     /// <summary>What the changelog falls back to when GitHub is out of reach. Kept short on purpose.</summary>
     private static readonly ChangeEntry[] Fallback =
     [
-        new("v7.7.0", "Network access, every setting at install, and Code Arena signed for Windows", new DateTimeOffset(2026, 11, 2, 0, 0, 0, TimeSpan.Zero),
-            "https://github.com/Binchitects/argus/releases/tag/v7.7.0",
-            "Network access allow and block lists, every setting at install, arenactl on the host, Code Arena signed for Windows and on Arm, six colour themes, and admins who remove a request from the line or restart an engine.",
+        new("v8.9.0", "Arena as Code Arena's update server, and triage at scale", new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero),
+            "https://github.com/Binchitects/farzan/releases/tag/v8.9.0",
+            "Admin publishes Code Arena versions signed with the stack's own CA, and developers update from the Arena. Events are tagged by a cascade, so Laya reads only what nothing cheaper can answer.",
             false),
-        new("v7.6.3", "An offline installer that checks first and leaves nothing behind", new DateTimeOffset(2026, 10, 31, 0, 0, 0, TimeSpan.Zero),
-            "https://github.com/Binchitects/argus/releases/tag/v7.6.3",
-            "The offline installer works, checks everything before it starts, leaves nothing behind when it fails, and builds faster; the GPUs and the CPU are throttled before they run too hot.",
+        new("v8.8.0", "Incremental backups and maintenance mode", new DateTimeOffset(2026, 12, 14, 0, 0, 0, TimeSpan.Zero),
+            "https://github.com/Binchitects/farzan/releases/tag/v8.8.0",
+            "A full backup each week and an incremental one every day, much faster backups, and a maintenance mode in the app and a maintenance page for upgrades.",
             false),
-        new("v7.6.2", "The commands the app tells people to run, brought up to date", new DateTimeOffset(2026, 10, 30, 0, 0, 0, TimeSpan.Zero),
-            "https://github.com/Binchitects/argus/releases/tag/v7.6.2",
-            "A hotfix: what the app tells people to run names the commands of today.",
+        new("v8.7.0", "Accounts and payments, 3D models, plugins that make media", new DateTimeOffset(2026, 12, 13, 0, 0, 0, TimeSpan.Zero),
+            "https://github.com/Binchitects/farzan/releases/tag/v8.7.0",
+            "Prepaid accounts with a ledger and refunds, 3D models ready to print, video, music and picture edits by API key, and plugins that make pictures, speech, music, video and 3D models.",
             false),
-        new("v7.6.1", "vLLM and DCGM from images that can be pulled everywhere", new DateTimeOffset(2026, 10, 30, 0, 0, 0, TimeSpan.Zero),
-            "https://github.com/Binchitects/argus/releases/tag/v7.6.1",
-            "The vLLM engine and NVIDIA's DCGM exporter from images that can be pulled where NVIDIA's registry refuses, and so carried in the offline bundle.",
+        new("v8.4.0", "Core Intel: one place for code, documents and data", new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero),
+            "https://github.com/Binchitects/farzan/releases/tag/v8.4.0",
+            "The code index becomes Core Intel, with scopes that narrow what a chat or a team can see, and a rebuilt semantic search.",
             false),
-        new("v7.6.0", "Company knowledge from more places, Agent Studio, and a code index", new DateTimeOffset(2026, 10, 30, 0, 0, 0, TimeSpan.Zero),
-            "https://github.com/Binchitects/argus/releases/tag/v7.6.0",
-            "Company knowledge by upload and from many more places, Ask your data on more databases and files, Agent Studio that reacts to GitLab and acts on it, and Code Arena with a code index of its own.",
+        new("v8.3.0", "Plugins v3", new DateTimeOffset(2026, 11, 27, 0, 0, 0, TimeSpan.Zero),
+            "https://github.com/Binchitects/farzan/releases/tag/v8.3.0",
+            "Plugins with server code, pages and panels, a versioned host API, signed packages and per-scope grants, each run apart from the app.",
             false),
-        new("v7.5.0", "Arena for many people at once, with a fair line", new DateTimeOffset(2026, 10, 29, 0, 0, 0, TimeSpan.Zero),
-            "https://github.com/Binchitects/argus/releases/tag/v7.5.0",
-            "Arena for many people at once: a fair line when it is busy, a dashboard for each role, API keys of one's own, a prompt log, and SGLang joining llama.cpp and vLLM as an engine chosen at install.",
+        new("v8.0.0", "Farzan Arena, and the app as the model gateway", new DateTimeOffset(2026, 11, 13, 0, 0, 0, TimeSpan.Zero),
+            "https://github.com/Binchitects/farzan/releases/tag/v8.0.0",
+            "The product is renamed Farzan Arena, and the app itself is the model gateway.",
             false),
     ];
 
@@ -113,7 +113,7 @@ public sealed class ReleaseFeed(
     private async Task<IReadOnlyList<ChangeEntry>> FetchAsync(CancellationToken cancellationToken)
     {
         var client = httpClientFactory.CreateClient();
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("argus-site", "1.0"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("farzan-site", "1.0"));
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         client.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
 

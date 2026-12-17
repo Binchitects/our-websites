@@ -1,0 +1,56 @@
+[
+  {
+    "path": "/",
+    "title": "Code Arena — the open-source coding agent for terminal and IDE",
+    "description": "Code Arena plans, edits, runs and checks your code from the terminal or its own IDE. MIT licensed, for Linux, macOS and Windows, with Farzan Arena or any model you choose.",
+    "fa": {
+      "title": "Code Arena — عامل کدنویسی متن‌باز برای ترمینال و IDE",
+      "description": "Code Arena کد شما را از ترمینال یا IDE خودش برنامه‌ریزی، ویرایش، اجرا و بررسی می‌کند. مجوز MIT، برای Linux، macOS و Windows، با Farzan Arena یا هر مدلی که انتخاب کنید."
+    }
+  },
+  {
+    "path": "/features",
+    "title": "Features — plans, goals, sub-agents, memory, MCP and an IDE | Code Arena",
+    "description": "What Code Arena does: plan mode and goals, parallel steps in git worktrees, sub-agents, memory, MCP, hooks and plugins, a native IDE with git, terminals, language servers and a debugger.",
+    "fa": {
+      "title": "قابلیت‌ها — برنامه، هدف، زیرعامل، حافظه، MCP و IDE | Code Arena",
+      "description": "Code Arena چه می‌کند: حالت برنامه و هدف، گام‌های موازی در worktreeهای git، زیرعامل‌ها، حافظه، MCP، hookها و افزونه‌ها، و یک IDE بومی با git، ترمینال، زبان‌سرور و دیباگر."
+    }
+  },
+  {
+    "path": "/install",
+    "title": "Install Code Arena on Linux, macOS and Windows",
+    "description": "Install Code Arena with one line on Linux, macOS or Windows, check the SHA-256, sign in to Farzan Arena or your own provider, and update from the program itself.",
+    "fa": {
+      "title": "نصب Code Arena روی Linux، macOS و Windows",
+      "description": "Code Arena را با یک خط روی Linux، macOS یا Windows نصب کنید، SHA-256 را بررسی کنید، با Farzan Arena یا ارائه‌دهندهٔ خودتان وارد شوید و از خود برنامه به‌روز کنید."
+    }
+  },
+  {
+    "path": "/security",
+    "title": "Security — permission modes, a command sandbox and trusted folders | Code Arena",
+    "description": "How Code Arena keeps an agent in bounds: four permission modes, allow and deny rules, a command sandbox on Linux and macOS, trusted folders and secrets kept out of the model. What it does not cover, said plainly.",
+    "fa": {
+      "title": "امنیت — حالت‌های مجوز، سندباکس فرمان و پوشه‌های مورد اعتماد | Code Arena",
+      "description": "Code Arena چگونه عامل را در چارچوب نگه می‌دارد: چهار حالت مجوز، قواعد مجاز و ممنوع، سندباکس فرمان روی Linux و macOS، پوشه‌های مورد اعتماد و نگه‌داشتن رازها از مدل. و آنچه پوشش نمی‌دهد، صریح."
+    }
+  },
+  {
+    "path": "/farzan-arena",
+    "title": "Code Arena with Farzan Arena — one key, one budget, one memory",
+    "description": "Signed in to a Farzan Arena server (8.0 or later) Code Arena uses its models, tools, memory and Core Intel code index as the person, and syncs sessions with the web chat.",
+    "fa": {
+      "title": "Code Arena با Farzan Arena — یک کلید، یک بودجه، یک حافظه",
+      "description": "وقتی به سرور Farzan Arena (۸.۰ یا بعدتر) وارد شده باشد، Code Arena از مدل‌ها، ابزارها، حافظه و نمایهٔ کد Core Intel آن با هویت فرد استفاده می‌کند و نشست‌ها را با چت وب هم‌گام می‌کند."
+    }
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy — what this site keeps | Code Arena",
+    "description": "This site has no forms, no analytics and no third-party scripts or fonts. The only thing it stores in your browser is your theme choice.",
+    "fa": {
+      "title": "حریم خصوصی — این سایت چه چیزی نگه می‌دارد | Code Arena",
+      "description": "این سایت فرم، تحلیل‌گر یا اسکریپت و فونت شخص ثالث ندارد. تنها چیزی که در مرورگر شما ذخیره می‌کند انتخاب پوسته است."
+    }
+  }
+]

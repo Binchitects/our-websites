@@ -1,7 +1,7 @@
 
 /**
  * The agent's trace: plan, ground, check, repair, carry. Each stop is one band
- * of the Argus spectrum, so the trace reads as a colour sequence rather than a
+ * of the Core Intel spectrum, so the trace reads as a colour sequence rather than a
  * row of identical dots; a failed check returns in rose.
  */
 const STEPS = [
@@ -13,9 +13,9 @@ const STEPS = [
 ]
 
 export function AgentTrace({ className }: { className?: string }) {
-  const trail = 'argus-trace-line'
-  const arrow = 'argus-trace-arrow'
-  const arrowFail = 'argus-trace-arrow-fail'
+  const trail = 'farzan-trace-line'
+  const arrow = 'farzan-trace-arrow'
+  const arrowFail = 'farzan-trace-arrow-fail'
 
   return (
     <svg
@@ -42,7 +42,7 @@ export function AgentTrace({ className }: { className?: string }) {
       </defs>
 
       <text x="20" y="28" fontFamily="IBM Plex Mono, monospace" fontSize="7.2" letterSpacing="2" fill="var(--muted)">
-        FIG. 07 / THE TRACE
+        THE TRACE
       </text>
       <text x="880" y="28" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="7.2" letterSpacing="2" fill="var(--muted)">
         ONE SESSION · FIVE STOPS

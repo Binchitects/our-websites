@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { ArgusGlyph } from '@/components/ArgusGlyph'
+import { FarzanGlyph } from '@/components/FarzanGlyph'
 import { Horizon } from '@/components/Horizon'
 import { UtcClock } from '@/components/UtcClock'
 import { Wordmark } from '@/components/Wordmark'
@@ -11,22 +11,22 @@ const COPY = {
   en: {
     nav: ['Work', 'Community', 'Vision'],
     navLabel: 'Sections',
-    argus: 'Argus Arena',
+    argus: 'Farzan Arena',
     date: 'Open-source studio',
     dateMid: 'Source · Community · Long run',
     line1: 'Open by default.',
     line2: 'Made for the long run.',
     lede: 'Binchitects is an open-source studio. We build software people can own, read and carry forward — in public, with the people who use it.',
-    cta1: 'Argus Arena',
+    cta1: 'Farzan Arena',
     cta2: 'GitHub',
-    notes: ['Argus is AGPL-3.0-only', 'No black boxes', 'Scroll'],
+    notes: ['Farzan Arena is AGPL-3.0-only', 'No black boxes', 'Scroll'],
     work: {
       top: '01 / The work',
-      meta: 'Argus Arena · V7.7.0',
-      title: 'Argus Arena',
+      meta: 'Farzan Arena · V8.9.0',
+      title: 'Farzan Arena',
       lede: 'Private AI on hardware you control: chat, Code Arena, a code index, and the evidence an auditor asks for.',
       body: 'Self-hosted, AGPL-3.0-only, and developed in the open. The repository is the product page: the source, the issues, the releases and the roadmap are all there.',
-      link: 'Visit argus.binchitects.com',
+      link: 'Visit farzan.binchitects.com',
       note: 'One platform for the whole team, on your GPUs, inside your network.',
       specs: ['Self-hosted AI', 'Code Arena', 'Code index', 'AGPL-3.0-only'],
     },
@@ -36,7 +36,7 @@ const COPY = {
       title: 'The door is open.',
       lede: 'Open source is not a licence line at the bottom of a page. It is the way the work gets made: in public, with anyone who shows up. There is no application and no waiting list.',
       ways: [
-        { number: '01', title: 'Read the source', note: 'The whole product is on GitHub: the app, the API, the index, the tests and the docs.', label: 'github.com/Binchitects/argus', href: LINKS.repo },
+        { number: '01', title: 'Read the source', note: 'The whole product is on GitHub: the app, the API, the index, the tests and the docs.', label: 'github.com/Binchitects/farzan', href: LINKS.repo },
         { number: '02', title: 'Open an issue', note: 'A bug, a question, a proposal. They are public, searchable and part of the record.', label: 'Issues', href: LINKS.issues },
         { number: '03', title: 'Send a patch', note: 'The contributing guide says how to set up, what the checks are and how review works.', label: 'CONTRIBUTING.md', href: LINKS.contributing },
       ],
@@ -54,15 +54,15 @@ const COPY = {
       top: 'Next / Build with us',
       meta: 'No application',
       title: ['The future is open.', 'Come build it.'],
-      buttons: ['GitHub', 'Argus Arena'],
+      buttons: ['GitHub', 'Farzan Arena'],
     },
     footer: {
       about: 'Open-source studio. Built in public.',
       columns: [
-        { title: 'The work', links: [['Argus Arena ↗', LINKS.argus], ['Source ↗', LINKS.repo], ['Releases ↗', LINKS.releases]] },
+        { title: 'The work', links: [['Farzan Arena ↗', LINKS.argus], ['Code Arena ↗', LINKS.codeArena], ['Source ↗', LINKS.repo], ['Releases ↗', LINKS.releases]] },
         { title: 'The community', links: [['Issues ↗', LINKS.issues], ['Contributing ↗', LINKS.contributing], ['GitHub ↗', LINKS.org]] },
       ],
-      base: ['Binchitects', 'Argus is AGPL-3.0-only', 'Set in Archivo and IBM Plex'],
+      base: ['Binchitects', 'Farzan Arena is AGPL-3.0-only', 'Set in Archivo and IBM Plex'],
     },
     langLabel: 'Language',
     switchTo: 'فارسی',
@@ -70,22 +70,22 @@ const COPY = {
   fa: {
     nav: ['کار', 'جامعه', 'چشم‌انداز'],
     navLabel: 'بخش‌ها',
-    argus: 'Argus Arena',
+    argus: 'Farzan Arena',
     date: 'استودیوی متن‌باز',
     dateMid: 'کد منبع · جامعه · بلندمدت',
     line1: 'آشکارا، به‌طور پیش‌فرض.',
     line2: 'برای بلندمدت ساخته شده.',
     lede: 'Binchitects یک استودیوی متن‌باز است. نرم‌افزاری می‌سازیم که مردم بتوانند مالکش باشند، بخوانندش و با خود ببرند — آشکارا، همراه با کسانی که از آن استفاده می‌کنند.',
-    cta1: 'Argus Arena',
+    cta1: 'Farzan Arena',
     cta2: 'GitHub',
-    notes: ['Argus تحت AGPL-3.0-only است', 'بدون جعبهٔ سیاه', 'اسکرول'],
+    notes: ['Farzan Arena تحت AGPL-3.0-only است', 'بدون جعبهٔ سیاه', 'اسکرول'],
     work: {
       top: '۰۱ / کار',
-      meta: 'Argus Arena · V7.7.0',
-      title: 'Argus Arena',
+      meta: 'Farzan Arena · V8.9.0',
+      title: 'Farzan Arena',
       lede: 'هوش مصنوعی خصوصی روی سخت‌افزاری که خودتان کنترل می‌کنید: چت، Code Arena، نمایهٔ کد و شواهدی که ممیز می‌خواهد.',
       body: 'خودمیزبان، AGPL-3.0-only و توسعه‌یافته در ملأ عام. مخزن همان صفحهٔ محصول است: کد منبع، ایشوها، انتشارها و نقشهٔ راه همه آنجا هستند.',
-      link: 'به argus.binchitects.com بروید',
+      link: 'به farzan.binchitects.com بروید',
       note: 'یک پلتفرم برای کل تیم، روی GPUهای خودتان، داخل شبکهٔ خودتان.',
       specs: ['هوش مصنوعی خودمیزبان', 'Code Arena', 'نمایهٔ کد', 'AGPL-3.0-only'],
     },
@@ -95,7 +95,7 @@ const COPY = {
       title: 'در باز است.',
       lede: 'متن‌باز یک خط مجوز در پایین صفحه نیست. روش ساخته‌شدن کار است: آشکارا، با هر کسی که بیاید. نه درخواستی هست و نه فهرست انتظار.',
       ways: [
-        { number: '۰۱', title: 'کد منبع را بخوانید', note: 'کل محصول در GitHub است: برنامه، API، نمایه، تست‌ها و مستندات.', label: 'github.com/Binchitects/argus', href: LINKS.repo },
+        { number: '۰۱', title: 'کد منبع را بخوانید', note: 'کل محصول در GitHub است: برنامه، API، نمایه، تست‌ها و مستندات.', label: 'github.com/Binchitects/farzan', href: LINKS.repo },
         { number: '۰۲', title: 'ایشو باز کنید', note: 'یک باگ، یک پرسش، یک پیشنهاد. عمومی، قابل جست‌وجو و بخشی از سابقه.', label: 'ایشوها', href: LINKS.issues },
         { number: '۰۳', title: 'وصله بفرستید', note: 'راهنمای مشارکت می‌گوید چطور راه بیندازید، بررسی‌ها چیست و بازبینی چطور کار می‌کند.', label: 'CONTRIBUTING.md', href: LINKS.contributing },
       ],
@@ -113,15 +113,15 @@ const COPY = {
       top: 'بعدی / با ما بسازید',
       meta: 'بدون درخواست',
       title: ['آینده باز است.', 'بیایید بسازیمش.'],
-      buttons: ['GitHub', 'Argus Arena'],
+      buttons: ['GitHub', 'Farzan Arena'],
     },
     footer: {
       about: 'استودیوی متن‌باز. ساخته‌شده در ملأ عام.',
       columns: [
-        { title: 'کار', links: [['Argus Arena ↗', LINKS.argus], ['کد منبع ↗', LINKS.repo], ['انتشارها ↗', LINKS.releases]] },
+        { title: 'کار', links: [['Farzan Arena ↗', LINKS.argus], ['Code Arena ↗', LINKS.codeArena], ['کد منبع ↗', LINKS.repo], ['انتشارها ↗', LINKS.releases]] },
         { title: 'جامعه', links: [['ایشوها ↗', LINKS.issues], ['مشارکت ↗', LINKS.contributing], ['GitHub ↗', LINKS.org]] },
       ],
-      base: ['Binchitects', 'Argus تحت AGPL-3.0-only است', 'با Archivo، IBM Plex و وزیرمتن'],
+      base: ['Binchitects', 'Farzan Arena تحت AGPL-3.0-only است', 'با Archivo، IBM Plex و وزیرمتن'],
     },
     langLabel: 'زبان',
     switchTo: 'English',
@@ -316,7 +316,7 @@ export function App({ initialLang }: { initialLang?: Lang }) {
               </div>
 
               <div className="work-plate">
-                <ArgusGlyph className="argus-glyph" />
+                <FarzanGlyph className="farzan-glyph" />
                 <p className="work-plate-note">{c.work.note}</p>
               </div>
             </div>

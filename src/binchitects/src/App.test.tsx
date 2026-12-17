@@ -10,12 +10,12 @@ describe('Binchitects', () => {
     )
   })
 
-  it('links every Argus mention to argus.binchitects.com', () => {
+  it('links every Core Intel mention to farzan.binchitects.com', () => {
     render(<App />)
-    const links = screen.getAllByRole('link', { name: /Argus Arena/ })
+    const links = screen.getAllByRole('link', { name: /Farzan Arena/ })
     expect(links.length).toBeGreaterThan(1)
     for (const link of links) {
-      expect(link).toHaveAttribute('href', 'https://argus.binchitects.com')
+      expect(link).toHaveAttribute('href', 'https://farzan.binchitects.com')
     }
   })
 
@@ -23,11 +23,11 @@ describe('Binchitects', () => {
     render(<App />)
     expect(screen.getByRole('link', { name: /Open an issue/ })).toHaveAttribute(
       'href',
-      'https://github.com/Binchitects/argus/issues',
+      'https://github.com/Binchitects/farzan/issues',
     )
     expect(screen.getByRole('link', { name: /Send a patch/ })).toHaveAttribute(
       'href',
-      'https://github.com/Binchitects/argus/blob/main/CONTRIBUTING.md',
+      'https://github.com/Binchitects/farzan/blob/main/CONTRIBUTING.md',
     )
   })
 
@@ -35,9 +35,9 @@ describe('Binchitects', () => {
     render(<App initialLang="fa" />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/آشکارا/)
     expect(screen.getAllByRole('link', { name: 'EN' })[0]).toHaveAttribute('href', '/')
-    expect(screen.getAllByRole('link', { name: /Argus Arena/ })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /Farzan Arena/ })[0]).toHaveAttribute(
       'href',
-      'https://argus.binchitects.com',
+      'https://farzan.binchitects.com',
     )
   })
 

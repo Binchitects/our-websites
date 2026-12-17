@@ -8,7 +8,7 @@ import { Plate } from '@/components/ui/Plate'
 import { SITE } from '@/lib/site'
 import { useLang } from '@/lib/i18n'
 
-const install = `$ curl -fsSL https://arena.internal/api/downloads/code-arena/install.sh | sh
+const install = `$ curl -fsSL https://github.com/Binchitects/code-arena/releases/latest/download/install.sh | sh
 $ code-arena login --url https://arena.internal
 $ cd your-project && code-arena`
 
@@ -26,8 +26,8 @@ const steps = [
     body: 'A step is done only when the test, build or lint it named passes. The agent can read every earlier message back by number.',
   },
   {
-    title: 'One file, kept current',
-    body: 'One self-contained program for Linux, macOS and Windows. It talks only to your Arena, checks the build it is given, and needs no internet.',
+    title: 'Yours to keep current',
+    body: 'One program for Linux, macOS and Windows, on x64 and Arm. It checks for a new version once a day and installs nothing until you click Update. Since 8.9 your Arena can be its update server.',
   },
 ]
 
@@ -36,7 +36,7 @@ const stepsFa = [
   { title: 'IDE‌ای که می‌شناسید', body: 'پوشه، ویرایشگر، جست‌وجو، git، ترمینال، دیباگر و زبان‌سرورها — تب‌ها، مسیرها و Outline همان‌جایی که VS Code می‌گذارد.' },
   { title: 'برنامه‌ای که تأیید می‌کنید', body: 'برای کارهای طولانی اول برنامه می‌دهد: گام‌ها، فایل‌ها و بررسی‌ها پیش از هر ویرایش. هر گام بازگشت‌پذیر است و برنامهٔ نیمه‌کاره به نشست بعد می‌رسد.' },
   { title: 'بررسی روی هر گام', body: 'گام تنها وقتی تمام است که تست، build یا lint نام‌برده‌اش قبول شود. عامل می‌تواند هر پیام قبلی را با شماره دوباره بخواند.' },
-  { title: 'یک فایل، همیشه به‌روز', body: 'یک برنامهٔ خودکفا برای Linux، macOS و Windows. فقط با Arena شما حرف می‌زند، build تحویلی را بررسی می‌کند و به اینترنت نیاز ندارد.' },
+  { title: 'به‌روزرسانی در اختیار شما', body: 'یک برنامه برای Linux، macOS و Windows روی x64 و Arm. روزی یک‌بار نسخهٔ جدید را بررسی می‌کند و تا کلیک نکنید چیزی نصب نمی‌کند. از نسخهٔ ۸.۹ Arena شما می‌تواند سرور به‌روزرسانی آن باشد.' },
 ]
 
 /** Chapter two: the coding agent, with the IDE as a printed proof sheet. */
@@ -57,8 +57,8 @@ export function CodeArenaChapter() {
         standfirst={
           <>
             {fa
-              ? 'عامل کدنویسی خودمان، با یک IDE کامل در مرورگر. کد موجود در پوشهٔ پروژه را می‌خواند، تغییر می‌دهد و اجرا می‌کند و با هویت فرد واردشده کار می‌کند — همان کلید، همان اختیارات، همان بودجهٔ چت.'
-              : 'Our own coding agent, with a full IDE around it in the browser. It reads, changes and runs the code in a project folder, and it works as the person signed in — same key, same rights, same budget as the chat.'}
+              ? 'عامل کدنویسی خودمان، یک برنامه برای ترمینال و یک IDE، نوشته‌شده با Rust. کد موجود در پوشهٔ پروژه را می‌خواند، تغییر می‌دهد و اجرا می‌کند و با هویت فرد واردشده کار می‌کند — همان کلید، همان اختیارات، همان بودجهٔ چت.'
+              : 'Our own coding agent, for the terminal and an IDE, written in Rust. It reads, changes and runs the code in a project folder, and it works as the person signed in — same key, same rights, same budget as the chat.'}
           </>
         }
         action={
@@ -94,15 +94,15 @@ export function CodeArenaChapter() {
         </div>
 
         <div>
-          <CodeBlock code={install} label={fa ? 'یک فایل، بدون نصب' : 'one file, nothing to install'} />
+          <CodeBlock code={install} label={fa ? 'نصب و ورود' : 'install and sign in'} />
           <div className="row mt-m">
             <a
-              href={SITE.codeArenaDocs}
+              href={SITE.codeArenaSite}
               target="_blank"
               rel="noreferrer noopener"
               className="arrow-link"
             >
-              {fa ? 'راهنمای Code Arena' : 'The Code Arena manual'}
+              {fa ? 'سایت Code Arena' : 'The Code Arena site'}
               <ArrowUpRight size={13} aria-hidden />
             </a>
           </div>

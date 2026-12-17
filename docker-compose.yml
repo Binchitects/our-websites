@@ -1,6 +1,6 @@
-name: argus-site
+name: farzan-site
 
-# One stack, two domains. Traefik terminates TLS with the certificate and key
+# One stack, three domains. Traefik terminates TLS with the certificate and key
 # named in .env, routes each hostname to its own web image, and redirects HTTP
 # to HTTPS. The API is never published: only Traefik's 80/443 are.
 services:
@@ -29,6 +29,8 @@ services:
         condition: service_healthy
       binchitects:
         condition: service_healthy
+      code-arena:
+        condition: service_healthy
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -46,7 +48,7 @@ services:
       - internal
 
   api:
-    image: argus-site-api:${IMAGE_TAG:-local}
+    image: farzan-site-api:${IMAGE_TAG:-local}
     build:
       context: .
       dockerfile: src/api/Dockerfile
@@ -117,8 +119,45 @@ services:
       start_period: 5s
       retries: 3
 
+  code-arena:
+    image: code-arena-site-web:${IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: src/code-arena/Dockerfile
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.code-arena.rule: Host(`${CODE_ARENA_DOMAIN:-code-arena.binchitects.com}`)
+      traefik.http.routers.code-arena.entrypoints: websecure
+      traefik.http.routers.code-arena.tls: "true"
+      traefik.http.services.code-arena.loadbalancer.server.port: "8080"
+      # Same rule as the other hosts: direct HTTP is upgraded; Cloudflare-proxied
+      # HTTP is served, because Cloudflare already secures the visitor connection.
+      traefik.http.routers.code-arena-http.rule: Host(`${CODE_ARENA_DOMAIN:-code-arena.binchitects.com}`) && !HeaderRegexp(`Cf-Ray`, `.+`)
+      traefik.http.routers.code-arena-http.entrypoints: web
+      traefik.http.routers.code-arena-http.middlewares: redirect-https
+      traefik.http.routers.code-arena-http.service: code-arena
+      traefik.http.routers.code-arena-http-cf.rule: Host(`${CODE_ARENA_DOMAIN:-code-arena.binchitects.com}`) && HeaderRegexp(`Cf-Ray`, `.+`)
+      traefik.http.routers.code-arena-http-cf.entrypoints: web
+      traefik.http.routers.code-arena-http-cf.service: code-arena
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
   web:
-    image: argus-site-web:${IMAGE_TAG:-local}
+    image: farzan-site-web:${IMAGE_TAG:-local}
     build:
       context: .
       dockerfile: src/web/Dockerfile
@@ -127,19 +166,19 @@ services:
         condition: service_healthy
     labels:
       traefik.enable: "true"
-      traefik.http.routers.argus.rule: Host(`${ARGUS_DOMAIN:-argus.binchitects.com}`)
-      traefik.http.routers.argus.entrypoints: websecure
-      traefik.http.routers.argus.tls: "true"
-      traefik.http.services.argus.loadbalancer.server.port: "8080"
+      traefik.http.routers.farzan.rule: Host(`${FARZAN_DOMAIN:-farzan.binchitects.com}`)
+      traefik.http.routers.farzan.entrypoints: websecure
+      traefik.http.routers.farzan.tls: "true"
+      traefik.http.services.farzan.loadbalancer.server.port: "8080"
       # The same rule: direct HTTP is upgraded; Cloudflare-proxied HTTP is
       # served, because Cloudflare already secures the visitor connection.
-      traefik.http.routers.argus-http.rule: Host(`${ARGUS_DOMAIN:-argus.binchitects.com}`) && !HeaderRegexp(`Cf-Ray`, `.+`)
-      traefik.http.routers.argus-http.entrypoints: web
-      traefik.http.routers.argus-http.middlewares: redirect-https
-      traefik.http.routers.argus-http.service: argus
-      traefik.http.routers.argus-http-cf.rule: Host(`${ARGUS_DOMAIN:-argus.binchitects.com}`) && HeaderRegexp(`Cf-Ray`, `.+`)
-      traefik.http.routers.argus-http-cf.entrypoints: web
-      traefik.http.routers.argus-http-cf.service: argus
+      traefik.http.routers.farzan-http.rule: Host(`${FARZAN_DOMAIN:-farzan.binchitects.com}`) && !HeaderRegexp(`Cf-Ray`, `.+`)
+      traefik.http.routers.farzan-http.entrypoints: web
+      traefik.http.routers.farzan-http.middlewares: redirect-https
+      traefik.http.routers.farzan-http.service: farzan
+      traefik.http.routers.farzan-http-cf.rule: Host(`${FARZAN_DOMAIN:-farzan.binchitects.com}`) && HeaderRegexp(`Cf-Ray`, `.+`)
+      traefik.http.routers.farzan-http-cf.entrypoints: web
+      traefik.http.routers.farzan-http-cf.service: farzan
       traefik.http.middlewares.redirect-https.redirectscheme.scheme: https
       traefik.http.middlewares.redirect-https.redirectscheme.permanent: "true"
     restart: unless-stopped

@@ -1,6 +1,6 @@
 /**
  * The publisher's lockup: the name in a heavy sans, held between two code
- * braces in iris. It is the open-source team's mark, separate from Argus.
+ * braces in iris. It is the open-source team's mark, separate from Core Intel.
  */
 import { useLang } from '@/lib/i18n'
 

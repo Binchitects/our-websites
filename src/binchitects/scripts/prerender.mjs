@@ -37,14 +37,14 @@ const META = {
   en: {
     title: 'Binchitects — open source, made for the long run',
     description:
-      'Binchitects is an open-source studio. We build software people can own, read and carry forward — in public, with the people who use it. Argus Arena is our first product.',
+      'Binchitects is an open-source studio. We build software people can own, read and carry forward — in public, with the people who use it. Farzan Arena is our first product.',
     imageAlt:
       'The words Binchitects held between orange braces on black, beside the line: open source, made for the long run.',
   },
   fa: {
     title: 'Binchitects — متن‌باز، ساخته‌شده برای بلندمدت',
     description:
-      'Binchitects یک استودیوی متن‌باز است. نرم‌افزاری می‌سازیم که مردم بتوانند مالکش باشند، بخوانندش و با خود ببرند — آشکارا، همراه با کسانی که از آن استفاده می‌کنند. Argus Arena اولین محصول ماست.',
+      'Binchitects یک استودیوی متن‌باز است. نرم‌افزاری می‌سازیم که مردم بتوانند مالکش باشند، بخوانندش و با خود ببرند — آشکارا، همراه با کسانی که از آن استفاده می‌کنند. Farzan Arena اولین محصول ماست.',
     imageAlt:
       'نام Binchitects میان دو آکولاد نارنجی روی مشکی، کنار این جمله: متن‌باز، ساخته‌شده برای بلندمدت.',
   },
@@ -141,7 +141,7 @@ const notFound = {
     heading: 'This page is not here.',
     body: 'The address may have moved, or never existed. The studio is one step away.',
     home: 'Back to the studio',
-    argus: 'Argus Arena',
+    argus: 'Farzan Arena',
     lang: 'en',
     dir: 'ltr',
   },
@@ -153,7 +153,7 @@ const notFound = {
     heading: 'این صفحه اینجا نیست.',
     body: 'شاید نشانی جابه‌جا شده یا هرگز وجود نداشته. استودیو یک قدم فاصله دارد.',
     home: 'بازگشت به استودیو',
-    argus: 'Argus Arena',
+    argus: 'Farzan Arena',
     lang: 'fa',
     dir: 'rtl',
   },
@@ -178,7 +178,7 @@ for (const [lang, copy] of Object.entries(notFound)) {
         <a class="mast-brand" href="/${lang === 'fa' ? 'fa' : ''}" aria-label="Binchitects">
           <span class="wordmark"><span class="wordmark-brace">{</span><span class="wordmark-name">Binchitects</span><span class="wordmark-brace">}</span></span>
         </a>
-        <a class="mast-argus" href="https://argus.binchitects.com" target="_blank" rel="noreferrer noopener">Argus Arena</a>
+        <a class="mast-argus" href="https://farzan.binchitects.com" target="_blank" rel="noreferrer noopener">Farzan Arena</a>
       </div>
     </header>
     <main id="main">
@@ -189,7 +189,7 @@ for (const [lang, copy] of Object.entries(notFound)) {
           <p class="lede" style="margin-top:20px;max-width:52ch">${copy.body}</p>
           <div class="hero-actions" style="margin-top:28px">
             <a class="button button-solid" href="/${lang === 'fa' ? 'fa' : ''}">${copy.home}</a>
-            <a class="button button-line" href="https://argus.binchitects.com">${copy.argus}</a>
+            <a class="button button-line" href="https://farzan.binchitects.com">${copy.argus}</a>
           </div>
         </div>
       </section>

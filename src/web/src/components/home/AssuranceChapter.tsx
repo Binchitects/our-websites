@@ -133,8 +133,8 @@ export function AssuranceChapter() {
         <figure className="quote">
           <blockquote>
             {fa
-              ? 'نقشه‌برداری گواهی نیست. ممیز شما سازمان را گواهی می‌کند؛ ARGUS کنترل‌ها، بررسی‌ها و شواهد را برای بازبینی در اختیارش می‌گذارد.'
-              : 'A mapping is not a certificate. Your auditor certifies the organisation; ARGUS gives them the controls, the checks and the evidence to review.'}
+              ? 'نقشه‌برداری گواهی نیست. ممیز شما سازمان را گواهی می‌کند؛ Farzan Arena کنترل‌ها، بررسی‌ها و شواهد را برای بازبینی در اختیارش می‌گذارد.'
+              : 'A mapping is not a certificate. Your auditor certifies the organisation; Farzan Arena gives them the controls, the checks and the evidence to review.'}
           </blockquote>
           <figcaption>{fa ? '— راهنمای انطباق' : '— The compliance guide'}</figcaption>
         </figure>

@@ -40,7 +40,7 @@ export function SiteHeader() {
     document.documentElement.dataset.theme = next
     document.documentElement.style.colorScheme = next
     try {
-      localStorage.setItem('argus-theme', next)
+      localStorage.setItem('farzan-theme', next)
     } catch {
       // A browser with storage off still gets the theme for this page.
     }
@@ -140,7 +140,7 @@ export function SiteHeader() {
               <Moon size={12} className="theme-icon theme-icon-moon" aria-hidden />
             </button>
             <p className="dateline" style={{ marginTop: '18px' }}>
-              <span>Argus Arena</span>
+              <span>Farzan Arena</span>
               <span className="dot-sep">/</span>
               <span>v{SITE.version}</span>
             </p>

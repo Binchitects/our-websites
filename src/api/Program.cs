@@ -79,7 +79,7 @@ builder.Services.AddRateLimiter(options =>
         await context.HttpContext.Response.WriteAsJsonAsync(
             new
             {
-                type = "https://argus.binchitects.com/errors/too-many-requests",
+                type = "https://farzan.binchitects.com/errors/too-many-requests",
                 title = "Too many requests",
                 status = 429,
                 detail = "Please wait a few minutes before sending another message.",

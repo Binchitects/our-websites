@@ -14,7 +14,7 @@ public static class ReleaseEndpoints
                 return Results.Json(result, statusCode: StatusCodes.Status200OK);
             })
             .WithName("ListReleases")
-            .WithSummary("List ARGUS releases for the changelog page.")
+            .WithSummary("List Farzan Arena releases for the changelog page.")
             .Produces<ReleaseFeedResult>();
 
         return routes;

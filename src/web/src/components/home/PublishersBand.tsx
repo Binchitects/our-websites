@@ -40,8 +40,8 @@ export function PublishersBand() {
             </p>
             <p className="body">
               {fa
-                ? 'Argus Arena در ملأ عام ساخته می‌شود: کد منبع، ایشوها، راهنما، یادداشت‌های انتشار و نقشهٔ راه برای خواندن، اجرا و تغییر در دسترس‌اند. AGPL مجوز است، نه پانویس — و کار هر روز آشکارا توسط کسانی انجام می‌شود که شغلشان همین است.'
-                : 'Argus Arena is built in public: the source, the issues, the manual, the release notes and the roadmap are there to read, run and change. The AGPL is the licence, not a footnote — and the work is done in the open every day by people whose job it is.'}
+                ? 'Farzan Arena در ملأ عام ساخته می‌شود: کد منبع، ایشوها، راهنما، یادداشت‌های انتشار و نقشهٔ راه برای خواندن، اجرا و تغییر در دسترس‌اند. AGPL مجوز است، نه پانویس — و کار هر روز آشکارا توسط کسانی انجام می‌شود که شغلشان همین است.'
+                : 'Farzan Arena is built in public: the source, the issues, the manual, the release notes and the roadmap are there to read, run and change. The AGPL is the licence, not a footnote — and the work is done in the open every day by people whose job it is.'}
             </p>
             <p className="note">
               <strong>{fa ? 'ساخته‌شده در ملأ عام' : 'Built in the open'}</strong>

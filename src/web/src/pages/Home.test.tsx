@@ -16,7 +16,7 @@ describe('Home', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Deploy the stack/i })).toHaveAttribute(
       'href',
-      'https://github.com/Binchitects/argus#quick-start',
+      'https://github.com/Binchitects/farzan#quick-start',
     )
     expect(screen.getByRole('heading', { name: /One stack, not five subscriptions/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /It quotes the line/i })).toBeInTheDocument()
@@ -29,10 +29,10 @@ describe('Home', () => {
       </MemoryRouter>,
     )
 
-    expect(document.title).toContain('ARGUS')
+    expect(document.title).toContain('Farzan Arena')
     expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://argus.binchitects.com/',
+      'https://farzan.binchitects.com/',
     )
   })
 })

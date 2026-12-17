@@ -6,6 +6,6 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <ContainerRepository>argus-site</ContainerRepository>
+    <ContainerRepository>farzan-site</ContainerRepository>
   </PropertyGroup>
 </Project>

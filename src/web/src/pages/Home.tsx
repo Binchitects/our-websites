@@ -1,4 +1,4 @@
-import { ArgusChapter } from '@/components/home/ArgusChapter'
+import { GraphChapter } from '@/components/home/GraphChapter'
 import { AssuranceChapter } from '@/components/home/AssuranceChapter'
 import { CodeArenaChapter } from '@/components/home/CodeArenaChapter'
 import { CompareChapter } from '@/components/home/CompareChapter'
@@ -21,7 +21,7 @@ export function Home() {
       <Toc />
       <StackChapter />
       <CodeArenaChapter />
-      <ArgusChapter />
+      <GraphChapter />
       <DeployChapter />
       <AssuranceChapter />
       <CompareChapter />

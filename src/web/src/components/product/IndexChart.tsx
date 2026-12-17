@@ -9,7 +9,7 @@ type Node = {
 /**
  * The index, drawn as an instrument chart: a small eye at the centre, three
  * orbits of tools, and fine radial lines. Each orbit is one kind of work and
- * one colour of the Argus spectrum; filled nodes quote the source and open
+ * one colour of the Core Intel spectrum; filled nodes quote the source and open
  * nodes read the record.
  */
 const NODES: Node[] = [
@@ -54,7 +54,7 @@ const CY = 300
 const round = (value: number) => Math.round(value * 100) / 100
 
 export function IndexChart({ className }: { className?: string }) {
-  const grid = 'argus-chart-grid'
+  const grid = 'farzan-chart-grid'
 
   const spokes = Array.from({ length: 12 }, (_, index) => {
     const angle = (index * 30 * Math.PI) / 180
@@ -108,7 +108,7 @@ export function IndexChart({ className }: { className?: string }) {
       viewBox="0 0 900 620"
       className={['index-chart', className].filter(Boolean).join(' ')}
       role="img"
-      aria-label="A radial chart of the Argus tools: three orbits of tool names around a central eye. The names include find_symbol, search_code, semantic_search, repo_map, docs_lookup, docs_verify, mr_diff, ci_status, issue_get, wiki_get, job_log, file_at, grep_at, compare_refs, mr_commits, mr_discussions, which_repo and change_impact."
+      aria-label="A radial chart of the Core Intel tools: three orbits of tool names around a central eye. The names include find_symbol, search_code, semantic_search, repo_map, docs_lookup, docs_verify, mr_diff, ci_status, issue_get, wiki_get, job_log, file_at, grep_at, compare_refs, mr_commits, mr_discussions, which_repo and change_impact."
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
@@ -235,7 +235,7 @@ export function IndexChart({ className }: { className?: string }) {
         </text>
       </g>
       <text x="868" y="600" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="7" letterSpacing="2" fill="var(--muted)">
-        MCP · ARGUS 7.7
+        MCP · CORE INTEL 8.9
       </text>
     </svg>
   )

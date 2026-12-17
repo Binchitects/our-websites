@@ -33,7 +33,7 @@ public static class AdminEndpoints
 
                 var records = await store.ListAsync(limit ?? 200, cancellationToken);
                 http.Response.Headers.CacheControl = "no-store";
-                http.Response.Headers.ContentDisposition = "attachment; filename=\"argus-site-leads.csv\"";
+                http.Response.Headers.ContentDisposition = "attachment; filename=\"farzan-site-leads.csv\"";
                 return Results.Text(ToCsv(records), "text/csv; charset=utf-8");
             })
             .WithName("ExportContactRequests")

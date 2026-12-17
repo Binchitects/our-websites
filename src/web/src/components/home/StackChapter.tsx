@@ -16,15 +16,15 @@ const STACK = [
   },
   {
     title: 'Code Arena',
-    desc: 'A coding agent with its own IDE, installed as one file.',
+    desc: 'A coding agent for the terminal and its own IDE, now with its own site.',
     tag: 'Code',
     href: '/code-arena',
   },
   {
-    title: 'Argus, the code index',
+    title: 'Core Intel, the code index',
     desc: 'Symbols, references and docs quoted from your own GitLab.',
-    tag: '34 tools',
-    href: '/argus',
+    tag: '42 tools',
+    href: '/core-intel',
   },
   {
     title: 'Memory that lasts',
@@ -61,8 +61,8 @@ const STACK = [
 
 const STACK_FA = [
   { title: 'چتی که کار انجام می‌دهد', desc: 'مدل‌ها، سطح‌های تفکر، فایل‌ها، ابزارهای سمت سرور و پیش‌نمایش زنده.', tag: 'Arena', href: '/platform' },
-  { title: 'Code Arena', desc: 'عامل کدنویسی با IDE اختصاصی، نصب‌شده به‌صورت یک فایل.', tag: 'Code', href: '/code-arena' },
-  { title: 'Argus، نمایهٔ کد', desc: 'نمادها، ارجاع‌ها و مستنداتی که از GitLab خودتان نقل می‌شوند.', tag: '۳۴ ابزار', href: '/argus' },
+  { title: 'Code Arena', desc: 'عامل کدنویسی برای ترمینال و IDE اختصاصی، حالا با سایت خودش.', tag: 'Code', href: '/code-arena' },
+  { title: 'Core Intel، نمایهٔ کد', desc: 'نمادها، ارجاع‌ها و مستنداتی که از GitLab خودتان نقل می‌شوند.', tag: '۴۲ ابزار', href: '/core-intel' },
   { title: 'حافظه‌ای که می‌ماند', desc: 'یک حافظه مشترک بین چت و عامل، با یادآوری بر اساس معنا.', tag: 'Memory', href: '/platform' },
   { title: 'استودیو', desc: 'تصویر، ویدیو، صدا، موسیقی و سه‌بعدی روی همان GPUها.', tag: 'Media', href: '/platform' },
   { title: 'عامل‌ها و برنامه‌ها', desc: 'عامل‌هایی که به GitLab واکنش می‌دهند و عمل می‌کنند؛ چت‌هایی که برنامه می‌شوند.', tag: 'Agents', href: '/platform' },
@@ -81,8 +81,8 @@ export function StackChapter() {
         standfirst={
           <>
             {fa
-              ? 'بیشتر تیم‌ها در نهایت یک اشتراک چت، یک دستیار کدنویسی، یک ابزار تصویر، یک ربات جلسه و چند اسکریپت بین‌شان دارند — هرکدام یک حساب دیگر، یک صورت‌حساب دیگر و یک جای دیگر برای رفتن کار. ARGUS همهٔ این‌هاست در یک استک که خودتان اجرا می‌کنید.'
-              : 'Most teams end up with a chat subscription, a coding assistant, an image tool, a meeting bot and a few scripts in between — each another account, another bill, and another place the work goes. ARGUS is all of it in one stack you run yourself.'}
+              ? 'بیشتر تیم‌ها در نهایت یک اشتراک چت، یک دستیار کدنویسی، یک ابزار تصویر، یک ربات جلسه و چند اسکریپت بین‌شان دارند — هرکدام یک حساب دیگر، یک صورت‌حساب دیگر و یک جای دیگر برای رفتن کار. Farzan Arena همهٔ این‌هاست در یک استک که خودتان اجرا می‌کنید.'
+              : 'Most teams end up with a chat subscription, a coding assistant, an image tool, a meeting bot and a few scripts in between — each another account, another bill, and another place the work goes. Farzan Arena is all of it in one stack you run yourself.'}
           </>
         }
         action={
@@ -110,8 +110,8 @@ export function StackChapter() {
         <Plate
           figure={fa ? 'شکل ۰۲' : 'FIG. 02'}
           caption={fa
-            ? 'Traefik تنها راه ورود است. برنامه کلیدها، اختیارات، دفتر و گزارش ممیزی را نگه می‌دارد؛ GPUهای شما مدل‌ها را اجرا می‌کنند؛ Argus با توکنی GitLab را می‌خواند که کار دیگری نمی‌تواند بکند.'
-            : 'Traefik is the only way in. The app keeps the keys, the rights, the ledger and the audit log; your GPUs run the models; Argus reads GitLab with a token that can do nothing else.'}
+            ? 'Traefik تنها راه ورود است. برنامه کلیدها، اختیارات، دفتر و گزارش ممیزی را نگه می‌دارد؛ GPUهای شما مدل‌ها را اجرا می‌کنند؛ Core Intel با توکنی GitLab را می‌خواند که کار دیگری نمی‌تواند بکند.'
+            : 'Traefik is the only way in. The app keeps the keys, the rights, the ledger and the audit log; your GPUs run the models; Core Intel reads GitLab with a token that can do nothing else.'}
         >
           <ArchitecturePlate />
         </Plate>

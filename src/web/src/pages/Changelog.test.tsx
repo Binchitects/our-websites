@@ -8,10 +8,10 @@ const feed = {
   fetchedAt: '2026-11-05T00:00:00Z',
   releases: [
     {
-      tag: 'v7.7.0',
+      tag: 'v8.9.0',
       name: 'A shorter title',
       publishedAt: '2026-11-02T01:24:22Z',
-      url: 'https://github.com/Binchitects/argus/releases/tag/v7.7.0',
+      url: 'https://github.com/Binchitects/farzan/releases/tag/v8.9.0',
       summary: 'Network access, every setting at install, and six colour themes.',
       prerelease: false,
     },
@@ -46,7 +46,7 @@ describe('Changelog', () => {
 
     expect(await screen.findByText('A shorter title')).toBeInTheDocument()
     expect(screen.getByText(feed.releases[0].summary)).toBeInTheDocument()
-    expect(screen.getAllByText('v7.7.0').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('v8.9.0').length).toBeGreaterThan(0)
     expect(screen.getByText(/read from GitHub/i)).toBeInTheDocument()
   })
 

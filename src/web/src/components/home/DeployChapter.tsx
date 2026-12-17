@@ -4,8 +4,8 @@ import { CodeBlock } from '@/components/ui/CodeBlock'
 import { SITE } from '@/lib/site'
 import { useLang } from '@/lib/i18n'
 
-const quickStart = `$ git clone https://github.com/Binchitects/argus
-$ cd argus/deploy && cp .env.example .env   # domain, models, secrets
+const quickStart = `$ git clone https://github.com/Binchitects/farzan
+$ cd farzan/deploy && cp .env.example .env   # domain, models, secrets
 $ docker compose up -d                       # open https://your-arena`
 
 const steps = [
