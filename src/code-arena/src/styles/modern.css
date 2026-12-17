@@ -1,0 +1,135 @@
+/*
+ * Code Arena — sharp and professional.
+ * A dark-first, neutral, developer-tool look: near-black surfaces, one teal
+ * accent, square-ish corners, no ornament. Loaded after global.css.
+ */
+:root {
+  --paper: #fafafa;
+  --paper-raised: #ffffff;
+  --paper-deep: #f1f2f4;
+  --ink: #0a0a0b;
+  --ink-2: #27272a;
+  --muted: #52525b;
+  --faint: #52525b;
+  --rule: #e4e4e7;
+  --rule-strong: #d4d4d8;
+  --wash: #f1f5f4;
+  --iris: #0f766e;
+  --iris-deep: #115e59;
+  --radius: 6px;
+  --font-display: 'IBM Plex Sans Variable', 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+html[data-theme='dark'] {
+  --paper: #09090b;
+  --paper-raised: #111114;
+  --paper-deep: #16161a;
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --faint: #8b8b94;
+  --rule: #23232a;
+  --rule-strong: #34343d;
+  --wash: #12201f;
+  --iris: #2dd4bf;
+  --iris-deep: #14b8a6;
+  --selection: rgba(45, 212, 191, 0.25);
+}
+html[lang='fa'] { --font-display: 'Vazirmatn Variable', 'Vazirmatn', sans-serif; }
+
+body::before, body::after { display: none; }
+
+/* Remove ornament: datelines, spectrum band, margin rails, figure labels. */
+.hero-dateline, .dateline, .spectrum, .hero-foot, .chapter-rail,
+.plate-caption, .eye-vertical, .opener-meta { display: none !important; }
+.plate-frame::before, .plate-frame::after { display: none; }
+
+/* Quiet labels: sentence-case sans instead of mono caps. */
+.micro, .kicker, .brand-sub, .source-link, .hero-meta, .index-tag, .tag,
+.record-foot, .record-label, .listing-head, .copy-button, .spec-table th,
+.field > label, .form-note, .footer h3, .footer-colophon, .release-date,
+.catalog-group h4, .toc-note, .ide-plan h4, .closing-meta {
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hero-meta { font-size: 13px; color: var(--muted); gap: 10px; }
+
+/* Type */
+h1, h2, h3, .serif-xl, .serif-l, .serif-m, .hero h1, .chapter-head h2, .closing h2 {
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.04; font-weight: 650; }
+.hero h1 em, .chapter-head h2 em { color: var(--iris); font-style: normal; }
+.hero { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--rule); }
+.hero-lead { font-size: 1.15rem; line-height: 1.6; color: var(--muted); max-width: 52ch; }
+
+/* Header */
+.masthead { background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+.masthead-inner nav a, .masthead a { font-size: 14px; }
+
+/* Chapters: one column, generous space, no rules */
+.chapter { padding-block: clamp(72px, 9vw, 120px); border: 0; border-bottom: 1px solid var(--rule); }
+.chapter-grid { display: block; }
+.chapter-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 4vw, 52px); grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.chapter-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; }
+.chapter-standfirst { font-size: 1.05rem; color: var(--muted); }
+.chapter-standfirst p { max-width: 60ch; }
+
+/* Buttons: square-ish, solid and clear */
+.btn { border-radius: var(--radius); height: 44px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.btn-lg { height: 48px; padding-inline: 22px; }
+.btn-solid { background: var(--iris); border-color: var(--iris); color: #04110f; }
+html:not([data-theme='dark']) .btn-solid { color: #fff; }
+.btn-solid:hover:not(:disabled) { background: var(--iris-deep); border-color: var(--iris-deep); color: #04110f; }
+html:not([data-theme='dark']) .btn-solid:hover:not(:disabled) { color: #fff; }
+.btn-outline { background: transparent; border-color: var(--rule-strong); color: var(--ink); }
+.btn-outline:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink); border-color: var(--rule-strong); }
+
+/* Cards: lists become bordered grids */
+.index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.index-list > * { background: var(--paper-raised); padding: 26px 28px; border: 0; }
+.runbook { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.runbook-step { background: var(--paper-raised); padding: 26px 28px; border: 0; }
+.runbook-num { color: var(--iris); }
+@media (max-width: 760px) { .index-list, .runbook { grid-template-columns: 1fr; } }
+
+/* Plates and code: a clean window, no frame ornaments */
+.plate-frame, .ide, .record, .comparison, .listing, .brand-panel {
+  border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-raised); box-shadow: none;
+}
+.plate-frame { padding: clamp(14px, 2.4vw, 28px); }
+.code-block, pre { border-radius: 10px; border: 1px solid var(--rule-strong); }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+
+/* Inputs and tables */
+.input, .textarea, select.input { border-radius: var(--radius); background: var(--paper-raised); border-color: var(--rule-strong); }
+.table th, .spec-table th { background: transparent; }
+
+/* Closing band: calm panel instead of a loud block */
+.closing { background: var(--paper-raised); color: var(--ink); border-top: 1px solid var(--rule); }
+.closing h2 { color: var(--ink); }
+.closing h2 em { color: var(--iris); }
+.closing p { color: var(--muted); }
+.closing .btn-solid { background: var(--iris); color: #04110f; border-color: var(--iris); }
+.closing .btn-outline { color: var(--ink); border-color: var(--rule-strong); }
+.closing .btn-outline:hover { background: var(--paper-deep); color: var(--ink); }
+.closing-figure { display: none; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--rule); background: var(--paper); }
+
+/* Index rows become simple cards */
+.index-link, .index-static { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; color: inherit; transition: background-color .15s ease; }
+.index-num, .index-tag { display: none; }
+.index-title { grid-column: 1; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.index-desc { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; line-height: 1.6; max-width: 56ch; }
+.index-arrow { grid-column: 2; grid-row: 1; color: var(--muted); }
+a.index-link:hover { background: var(--paper-deep); }
+.brand-sub { background: none; border: 0; color: var(--muted); padding: 0; font-size: 11px; }
+.brand-name { font-weight: 650; letter-spacing: -0.02em; }

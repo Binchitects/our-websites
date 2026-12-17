@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
 import { langFromPath } from './lib/locale'
 import './styles/global.css'
+import './styles/modern.css'
 
 const lang = langFromPath(window.location.pathname)
 document.documentElement.lang = lang

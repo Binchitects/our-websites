@@ -183,7 +183,7 @@ export function GraphChapter() {
       <div className="mt-xl">
         <div className="subhead">
           <h3>{fa ? 'ابزارها، به‌کوتاهی' : 'The tools, in short'}</h3>
-          <span className="micro">{fa ? 'سی‌وچهار ابزار روی MCP' : 'THIRTY-FOUR OVER MCP'}</span>
+          <span className="micro">{fa ? 'چهل‌ودو ابزار روی MCP' : 'FORTY-TWO OVER MCP'}</span>
         </div>
         <div className="catalog">
           {catalog.map((group) => (

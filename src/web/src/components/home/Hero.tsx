@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '@/components/ui/LocalLink'
 
-import { FarzanSealFigure } from '@/components/brand/FarzanSeal'
+import { FarzanMark } from '@/components/brand/FarzanMark'
 import { Spectrum } from '@/components/ui/Spectrum'
 import { SITE } from '@/lib/site'
 import { useLang } from '@/lib/i18n'
@@ -59,7 +59,7 @@ export function Hero() {
             </div>
           </div>
 
-          <FarzanSealFigure />
+          <div className="hero-art" aria-hidden><FarzanMark className="hero-art-mark" label="" /></div>
         </div>
 
         <div className="hero-foot">

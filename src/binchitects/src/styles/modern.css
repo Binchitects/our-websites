@@ -1,0 +1,67 @@
+/*
+ * Binchitects — a calm, professional dark studio page.
+ * One accent (orange), neutral surfaces, plain sans labels, no ornament.
+ */
+:root {
+  --black: #09090b;
+  --black-raised: #111114;
+  --black-deep: #060608;
+  --paper: #fafafa;
+  --paper-dim: #d4d4d8;
+  --muted: #a1a1aa;
+  --faint: #8b8b94;
+  --rule: #23232a;
+  --rule-soft: #1a1a1f;
+  --font-display: 'IBM Plex Sans Variable', 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+html[lang='fa'] { --font-display: 'Vazirmatn Variable', 'Vazirmatn', sans-serif; }
+
+/* Ornament off */
+.hero-date, .hero-rule, .hero-rule-end, .chapter-top, .work-plate-note, .spec-row, .vision-grid + *, .horizon, .community-note { display: none !important; }
+
+/* Type */
+h1, h2, h3, .hero-lockup, .work h2, .cta h2 {
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+.hero-lockup { font-size: clamp(2.6rem, 6.4vw, 5.4rem); }
+.hero-brace { display: none; }
+.hero { padding-block: clamp(88px, 12vw, 150px) clamp(56px, 8vw, 96px); }
+.hero-lede, .lede { font-size: 1.2rem; color: var(--muted); max-width: 52ch; }
+.chapter { padding-block: clamp(72px, 9vw, 120px); }
+.chapter h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+
+/* Light "work" section becomes a dark card layout */
+.work { background: var(--black); color: var(--paper); }
+.work .lede, .work p { color: var(--muted); }
+.work h2 { color: var(--paper); }
+.work-grid { gap: clamp(32px, 5vw, 72px); }
+.work-plate { display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 20px; background: radial-gradient(circle at 50% 30%, rgba(45, 212, 191, 0.16), transparent 65%), var(--black-raised); padding: 48px; }
+.farzan-glyph { width: min(60%, 220px); height: auto; border-radius: 22%; }
+.work-dot { color: var(--orange); }
+
+/* Buttons and links */
+.button, .text-link { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 14px; }
+.button { border-radius: 10px; height: 46px; padding-inline: 22px; }
+.button-solid { background: var(--orange); border-color: var(--orange); color: #fff; }
+.button-line { border-color: #34343d; color: var(--paper); }
+.mast-nav a, .mast-nav { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-size: 14px; }
+.mast-argus { border-radius: 8px; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 13px; }
+.masthead { background: color-mix(in srgb, var(--black) 80%, transparent); backdrop-filter: blur(14px); }
+
+/* Community list as quiet cards */
+.footer-cols h2 { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+/* Closing: a calm panel with an orange accent, not a full-bleed block */
+.cta { background: var(--black-raised); color: var(--paper); border-top: 1px solid var(--rule); }
+.cta h2 { color: var(--paper); }
+.cta .button-ink { background: var(--orange); border-color: var(--orange); color: #fff; }
+.cta .button-ink-line { border-color: #34343d; color: var(--paper); background: transparent; }
+
+.hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; border: 0; padding-top: 32px; }
+.work p { color: var(--paper-dim); }
+.work .lede { color: var(--paper); }
+.mast-argus { font-family: var(--font-sans); }

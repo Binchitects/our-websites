@@ -132,7 +132,7 @@ export function IndexChart({ className }: { className?: string }) {
         FIG. 04 / THE INDEX
       </text>
       <text x="868" y="42" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="8" letterSpacing="2.2" fill="var(--muted)">
-        34 TOOLS / ONE MAP
+        42 TOOLS / ONE MAP
       </text>
 
       <g>{spokes}</g>

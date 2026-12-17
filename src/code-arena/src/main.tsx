@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
 import { loadPage, pageForPath } from './pages/registry'
 import './styles/global.css'
+import './styles/modern.css'
 
 const lang = window.location.pathname === '/fa' || window.location.pathname.startsWith('/fa/')
   ? 'fa'

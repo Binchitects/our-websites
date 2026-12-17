@@ -174,8 +174,8 @@ export function GraphPage() {
           title={fa ? 'چهار نوع واقعیت که مدل به‌تنهایی اشتباه می‌گوید.' : 'Four kinds of facts a model gets wrong on its own.'}
           standfirst={
             fa
-              ? 'سی‌وچهار ابزار، یکی برای هر پرسشی که وگرنه از مدل می‌خواهید به‌خاطر بسپارد. هر پاسخ منبع را نقل می‌کند و هر نتیجه در صورت نیاز مجوز و ارجاع خودش را دارد.'
-              : 'Thirty-four tools, one per question you would otherwise ask a model to remember. Each answer quotes the source, and each result carries its own licence and attribution where the material requires it.'
+              ? 'چهل‌ودو ابزار، یکی برای هر پرسشی که وگرنه از مدل می‌خواهید به‌خاطر بسپارد. هر پاسخ منبع را نقل می‌کند و هر نتیجه در صورت نیاز مجوز و ارجاع خودش را دارد.'
+              : 'Forty-two tools, one per question you would otherwise ask a model to remember. Each answer quotes the source, and each result carries its own licence and attribution where the material requires it.'
           }
         />
         <IndexList items={served} />

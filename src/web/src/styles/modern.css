@@ -1,0 +1,148 @@
+/*
+ * Farzan Arena — modern, friendly, professional.
+ * Light-first, airy, rounded: soft teal accent on near-white, generous space,
+ * pill buttons and soft cards, no ornament. Loaded after global.css.
+ */
+:root {
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --paper-deep: #f3f7f6;
+  --ink: #0a0a0b;
+  --ink-2: #27272a;
+  --muted: #52525b;
+  --faint: #52525b;
+  --rule: #e4e4e7;
+  --rule-strong: #d4d4d8;
+  --wash: #ecf6f4;
+  --iris: #0f766e;
+  --iris-deep: #134e4a;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(10, 30, 28, 0.04), 0 12px 32px -16px rgba(13, 148, 136, 0.22);
+  --font-display: 'IBM Plex Sans Variable', 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+html[data-theme='dark'] {
+  --paper: #0a1110;
+  --paper-raised: #101a19;
+  --paper-deep: #152221;
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --faint: #8b8b94;
+  --rule: #1f3331;
+  --rule-strong: #2c4a47;
+  --wash: #12201f;
+  --iris: #2dd4bf;
+  --iris-deep: #14b8a6;
+  --selection: rgba(45, 212, 191, 0.25);
+}
+html[lang='fa'] { --font-display: 'Vazirmatn Variable', 'Vazirmatn', sans-serif; }
+
+body::before, body::after { display: none; }
+
+/* Remove ornament: datelines, spectrum band, margin rails, figure labels. */
+.hero-dateline, .dateline, .spectrum, .hero-foot, .chapter-rail,
+.plate-caption, .eye-vertical, .opener-meta { display: none !important; }
+.plate-frame::before, .plate-frame::after { display: none; }
+
+/* Quiet labels: sentence-case sans instead of mono caps. */
+.micro, .kicker, .brand-sub, .source-link, .hero-meta, .index-tag, .tag,
+.record-foot, .record-label, .listing-head, .copy-button, .spec-table th,
+.field > label, .form-note, .footer h3, .footer-colophon, .release-date,
+.catalog-group h4, .toc-note, .ide-plan h4, .closing-meta {
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.hero-meta { font-size: 13px; color: var(--muted); gap: 10px; }
+
+/* Type */
+h1, h2, h3, .serif-xl, .serif-l, .serif-m, .hero h1, .chapter-head h2, .closing h2 {
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.04; font-weight: 650; }
+.hero h1 em, .chapter-head h2 em { color: var(--iris); font-style: normal; }
+.hero { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--rule); }
+.hero-lead { font-size: 1.15rem; line-height: 1.6; color: var(--muted); max-width: 52ch; }
+
+/* Header */
+.masthead { background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+.masthead-inner nav a, .masthead a { font-size: 14px; }
+
+/* Chapters: one column, generous space, no rules */
+.chapter { padding-block: clamp(72px, 9vw, 120px); border: 0; border-bottom: 1px solid var(--rule); }
+.chapter-grid { display: block; }
+.chapter-head { display: grid; gap: 14px; margin-bottom: clamp(32px, 4vw, 52px); grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.chapter-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; }
+.chapter-standfirst { font-size: 1.05rem; color: var(--muted); }
+.chapter-standfirst p { max-width: 60ch; }
+
+/* Buttons: square-ish, solid and clear */
+.btn { border-radius: 999px; height: 46px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.btn-lg { height: 48px; padding-inline: 22px; }
+.btn-solid { background: var(--iris); border-color: var(--iris); color: #04110f; }
+html:not([data-theme='dark']) .btn-solid { color: #fff; box-shadow: var(--shadow); }
+.btn-solid:hover:not(:disabled) { background: var(--iris-deep); border-color: var(--iris-deep); color: #04110f; }
+html:not([data-theme='dark']) .btn-solid:hover:not(:disabled) { color: #fff; }
+.btn-outline { background: transparent; border-color: var(--rule-strong); color: var(--ink); }
+.btn-outline:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink); border-color: var(--rule-strong); }
+
+/* Cards: lists become bordered grids */
+.index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
+.index-list > * { background: var(--paper-raised); padding: 26px 28px; border: 0; }
+.runbook { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
+.runbook-step { background: var(--paper-raised); padding: 26px 28px; border: 0; }
+.runbook-num { color: var(--iris); }
+@media (max-width: 760px) { .index-list, .runbook { grid-template-columns: 1fr; } }
+
+/* Plates and code: a clean window, no frame ornaments */
+.plate-frame, .ide, .record, .comparison, .listing, .brand-panel {
+  border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-raised); box-shadow: none;
+}
+.plate-frame { padding: clamp(14px, 2.4vw, 28px); }
+.code-block, pre { border-radius: 16px; border: 1px solid var(--rule-strong); }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+
+/* Inputs and tables */
+.input, .textarea, select.input { border-radius: var(--radius); background: var(--paper-raised); border-color: var(--rule-strong); }
+.table th, .spec-table th { background: transparent; }
+
+/* Soft hero wash */
+.hero { background: radial-gradient(900px 420px at 80% -10%, color-mix(in srgb, var(--iris) 14%, transparent), transparent 70%), var(--paper); }
+.plate-frame, .index-list, .runbook, .faq details { box-shadow: var(--shadow); }
+.faq { border-top: 0; display: grid; gap: 12px; }
+.faq details { border: 1px solid var(--rule); border-radius: 16px; background: var(--paper-raised); padding-inline: 22px; }
+
+/* Closing band: calm panel instead of a loud block */
+.closing { background: var(--paper-raised); color: var(--ink); border-top: 1px solid var(--rule); }
+.closing h2 { color: var(--ink); }
+.closing h2 em { color: var(--iris); }
+.closing p { color: var(--muted); }
+.closing .btn-solid { background: var(--iris); color: #04110f; border-color: var(--iris); }
+.closing .btn-outline { color: var(--ink); border-color: var(--rule-strong); }
+.closing .btn-outline:hover { background: var(--paper-deep); color: var(--ink); }
+.closing-figure { display: none; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--rule); background: var(--paper); }
+
+/* Index rows become simple cards */
+.index-link, .index-static { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; color: inherit; transition: background-color .15s ease; }
+.index-num, .index-tag { display: none; }
+.index-title { grid-column: 1; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.index-desc { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; line-height: 1.6; max-width: 56ch; }
+.index-arrow { grid-column: 2; grid-row: 1; color: var(--muted); }
+a.index-link:hover { background: var(--paper-deep); }
+.brand-sub { background: none; border: 0; color: var(--muted); padding: 0; font-size: 11px; }
+.brand-name { font-weight: 650; letter-spacing: -0.02em; }
+
+/* Hero art: the owl mark on a soft glow, in place of the engraved dial */
+.hero-art { display: grid; place-items: center; aspect-ratio: 1 / 1; max-width: 460px; margin-inline: auto; border-radius: 40px;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--iris) 28%, transparent), transparent 62%), var(--paper-deep); border: 1px solid var(--rule); }
+.hero-art-mark { width: 62%; height: auto; border-radius: 22%; box-shadow: 0 30px 60px -20px rgba(6, 19, 31, 0.55); }
+.toc, .eye-caption, .subhead .tag, .subhead .micro { display: none !important; }
