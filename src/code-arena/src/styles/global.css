@@ -1777,7 +1777,7 @@ html[data-theme='light'] .theme-icon-sun {
   font-size: 11px;
 }
 
-.ide-plan h4 {
+.ide-plan h3 {
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 400;
@@ -2739,7 +2739,7 @@ html[data-theme='light'] .theme-icon-sun {
   border-bottom: 1px solid var(--rule);
 }
 
-.catalog-group h4 {
+.catalog-group h3 {
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 400;

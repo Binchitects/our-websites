@@ -98,7 +98,7 @@ html:not([data-theme='dark']) .btn-solid:hover:not(:disabled) { color: #fff; }
 @media (max-width: 760px) { .index-list, .runbook { grid-template-columns: 1fr; } }
 
 /* Plates and code: a clean window, no frame ornaments */
-.plate-frame, .ide, .record, .comparison, .listing, .brand-panel {
+.plate-frame, .ide, .record, .comparison, .brand-panel {
   border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-raised); box-shadow: none;
 }
 .plate-frame { padding: clamp(14px, 2.4vw, 28px); }
@@ -146,3 +146,9 @@ a.index-link:hover { background: var(--paper-deep); }
   background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--iris) 28%, transparent), transparent 62%), var(--paper-deep); border: 1px solid var(--rule); }
 .hero-art-mark { width: 62%; height: auto; border-radius: 22%; box-shadow: 0 30px 60px -20px rgba(6, 19, 31, 0.55); }
 .toc, .eye-caption, .subhead .tag, .subhead .micro { display: none !important; }
+
+/* Code listings stay dark in both themes */
+.listing { background: #0b0d10; color: #e4e4e7; border: 1px solid #23262d; border-radius: 14px; overflow: hidden; }
+.listing-head { border-bottom-color: #23262d; color: #9ca3af; font-size: 12px; padding: 10px 16px; }
+.listing pre { font-size: 13px; color: #e4e4e7; border: 0; border-radius: 0; background: transparent; }
+.copy-button { color: #d4d4d8; border-color: #34383f; border-radius: 6px; font-size: 11px; }

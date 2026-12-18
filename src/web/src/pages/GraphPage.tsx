@@ -194,9 +194,9 @@ export function GraphPage() {
         <div className="catalog">
           {tools.map((group) => (
             <div key={group.group} className="catalog-group">
-              <h4>
+              <h3>
                 {group.group} — {String(group.names.length).padStart(2, '0')}
-              </h4>
+              </h3>
               {group.names.map((name, index) => (
                 <div key={name} className="catalog-tool">
                   <span>{name}</span>

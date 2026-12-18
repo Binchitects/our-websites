@@ -50,7 +50,7 @@ export function CodeArenaPlate() {
         </div>
 
         <div className="ide-plan">
-          <h4>Plan / five steps</h4>
+          <h3>Plan / five steps</h3>
           <div className="ide-step">
             <span className="step-num">01</span>
             <span className="done">Read limiter.go and its callers</span>

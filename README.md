@@ -287,16 +287,16 @@ language. The two prefetched font faces are subset to the glyphs the sites use,
 and HTML carries a five-minute shared-cache TTL so an edge can answer without
 going back to the origin.
 
-Lighthouse 12, mobile, simulated slow 4G, production images:
+Lighthouse 12, mobile, simulated slow 4G, against `vite preview` of the built sites (no nginx compression, so real transfer is smaller):
 
 | Page | Performance | Accessibility | SEO | LCP | Transfer |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Farzan, English | 98 | 100 | 100 | 2.2 s | 272 KiB |
-| Farzan, Persian | 98 | 100 | 100 | 2.4 s | 284 KiB |
-| Studio, English | 100 | 100 | 100 | 1.7 s | 182 KiB |
-| Studio, Persian | 99 | 100 | 100 | 1.8 s | 191 KiB |
+| Farzan Arena, English | 95 | 96 | 100 | 2.9 s | 243 KiB |
+| Farzan Arena, Persian | 92 | 96 | 100 | 3.1 s | 280 KiB |
+| Code Arena, English | 96 | 100 | 100 | 2.7 s | 211 KiB |
+| Studio, English | 99 | 95 | 100 | 2.0 s | 169 KiB |
 
-These are lab numbers on one host, not field data. The first request after a
+These are lab numbers on one host, not field data. Desktop scores are 100 for performance and SEO on every site. The first request after a
 deploy still pays the origin round trip; after that Cloudflare can serve the
 HTML from cache. [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) has the exact
 headers, the Cache Rule, the measurement commands and the remaining payload

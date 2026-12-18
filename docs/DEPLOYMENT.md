@@ -14,6 +14,7 @@ A deployment is three things: DNS, a certificate covering both names, and a
 Point these at the host, with `A` records (and `AAAA` if the host has IPv6):
 
 - `farzan.binchitects.com` — the Farzan Arena host (`FARZAN_DOMAIN`)
+- `code-arena.binchitects.com` — the Code Arena host (`CODE_ARENA_DOMAIN`)
 - `binchitects.com` — the studio apex (`BINCHIECTS_DOMAIN`)
 
 Ports 80 and 443 must reach the host. Traefik redirects all port-80 requests to
@@ -32,7 +33,7 @@ openssl x509 -in deploy/tls/fullchain.pem -noout -subject -ext subjectAltName
 Expected SANs:
 
 ```
-DNS:farzan.binchitects.com, DNS:binchitects.com
+DNS:farzan.binchitects.com, DNS:code-arena.binchitects.com, DNS:binchitects.com
 ```
 
 Point Traefik elsewhere with `TLS_CERT_FILE` and `TLS_KEY_FILE` if the files live
@@ -75,8 +76,8 @@ one-year immutable header for hashed assets. Cloudflare does not cache HTML by
 default, so add a **Cache Rule** covering both hostnames (one per zone if they
 are separate zones):
 
-- **Expression**: the host matches (`farzan.binchitects.com` or
-  `binchitects.com`); the path does not start with `/api/` or `/assets/`, is not
+- **Expression**: the host matches (`farzan.binchitects.com`,
+  `code-arena.binchitects.com` or `binchitects.com`); the path does not start with `/api/` or `/assets/`, is not
   `/healthz`, and contains no file extension.
 - **Cache eligibility**: *Eligible for cache*.
 - **Edge TTL**: *Ignore cache-control header and use this TTL* — 2 hours on
@@ -168,14 +169,14 @@ openssl s_client -connect 127.0.0.1:443 -servername farzan.binchitects.com \
 
 The second command must show the Origin CA issuer and the exact hostname in
 the SAN. If it shows `binchitects.localhost`, `TRAEFIK DEFAULT CERT`, or a
-certificate for only one of the two names, the bind mount or the certificate
+certificate for only some of the names, the bind mount or the certificate
 contents are wrong.
 
 Also check:
 
 - **SAN coverage.** The Origin CA certificate must include
-  `binchitects.com` and `farzan.binchitects.com`; `*.binchitects.com` covers
-  `farzan`, but not the apex.
+  `binchitects.com`, `farzan.binchitects.com` and `code-arena.binchitects.com`;
+  `*.binchitects.com` covers both subdomains, but not the apex.
 - **Key pair.** The key in `TLS_KEY_FILE` must match the certificate. A
   mismatch makes Traefik fall back to its default certificate.
 - **Reload.** Recreate the edge after replacing files:
@@ -211,6 +212,7 @@ Edit `.env`:
 
 ```dotenv
 FARZAN_DOMAIN=farzan.binchitects.com
+CODE_ARENA_DOMAIN=code-arena.binchitects.com
 BINCHIECTS_DOMAIN=binchitects.com
 TLS_CERT_FILE=./deploy/tls/fullchain.pem
 TLS_KEY_FILE=./deploy/tls/privkey.pem
@@ -226,6 +228,7 @@ Then:
 docker compose up -d --build      # or `docker compose up --build` in the foreground
 docker compose ps
 curl -fsS https://farzan.binchitects.com/api/health
+curl -fsS https://code-arena.binchitects.com/ >/dev/null
 curl -fsS https://binchitects.com/ >/dev/null
 ```
 
@@ -339,6 +342,7 @@ contact file is forward compatible by design.
 | Variable | Default | Notes |
 |---|---|---|
 | `FARZAN_DOMAIN` | `farzan.binchitects.com` | Host routed to the Farzan Arena image |
+| `CODE_ARENA_DOMAIN` | `code-arena.binchitects.com` | Host routed to the Code Arena image |
 | `BINCHIECTS_DOMAIN` | `binchitects.com` | Host routed to the studio image |
 | `TLS_CERT_FILE` | `./deploy/tls/fullchain.pem` | Certificate covering both names |
 | `TLS_KEY_FILE` | `./deploy/tls/privkey.pem` | Its private key |
@@ -391,7 +395,7 @@ persists, set SSL/TLS to **Full (strict)** or point the tunnel/Origin Rule at
 
 **`docker compose up` fails on the certificate** — one of the bind-mount paths
 does not exist. Check `TLS_CERT_FILE` / `TLS_KEY_FILE`, and that the files contain
-both names. Traefik's logs say `error reading certificate`.
+all three names. Traefik's logs say `error reading certificate`.
 
 **`404 page not found` from Traefik** — the Host does not match
 `FARZAN_DOMAIN` / `BINCHIECTS_DOMAIN`, or the container is not healthy. Check

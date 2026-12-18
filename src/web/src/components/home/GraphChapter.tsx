@@ -23,6 +23,7 @@ const CATALOG = [
       ['which_repo', 'where it lives'],
       ['impact_of', 'what depends'],
       ['code_contracts', 'what it promises'],
+      ['symbol_graph', 'how symbols link'],
     ],
   },
   {
@@ -52,6 +53,15 @@ const CATALOG = [
       ['mr_discussions', 'what was said'],
     ],
   },
+  {
+    group: 'Scopes',
+    note: 'what the caller may see',
+    tools: [
+      ['scope_list', 'the scopes you have'],
+      ['scope_current', 'the active scope'],
+      ['scope_use', 'switch scope'],
+    ],
+  },
 ]
 
 
@@ -71,6 +81,7 @@ const CATALOG_FA = [
       ['which_repo', 'کجا زندگی می‌کند'],
       ['impact_of', 'چه چیزی وابسته است'],
       ['code_contracts', 'چه چیزی وعده می‌دهد'],
+      ['symbol_graph', 'پیوند نمادها'],
     ],
   },
   {
@@ -98,6 +109,15 @@ const CATALOG_FA = [
       ['issue_get', 'چه چیزی گزارش شد'],
       ['wiki_get', 'چه چیزی نوشته شد'],
       ['mr_discussions', 'چه چیزی گفته شد'],
+    ],
+  },
+  {
+    group: 'Scopes',
+    note: 'آنچه فراخواننده می‌تواند ببیند',
+    tools: [
+      ['scope_list', 'دامنه‌های شما'],
+      ['scope_current', 'دامنهٔ فعال'],
+      ['scope_use', 'تغییر دامنه'],
     ],
   },
 ]
@@ -188,9 +208,9 @@ export function GraphChapter() {
         <div className="catalog">
           {catalog.map((group) => (
             <div key={group.group} className="catalog-group">
-              <h4>
+              <h3>
                 {group.group} — {group.note}
-              </h4>
+              </h3>
               {group.tools.map(([name, note]) => (
                 <div key={name} className="catalog-tool">
                   <span>{name}</span>

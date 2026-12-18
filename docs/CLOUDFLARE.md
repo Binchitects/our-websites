@@ -24,7 +24,7 @@ in separate Cloudflare zones, create the same rule once in each zone.
 Editor):
 
 ```txt
-(http.host eq "farzan.binchitects.com" or http.host eq "binchitects.com")
+(http.host eq "farzan.binchitects.com" or http.host eq "code-arena.binchitects.com" or http.host eq "binchitects.com")
 and not starts_with(http.request.uri.path, "/api/")
 and not starts_with(http.request.uri.path, "/assets/")
 and http.request.uri.path ne "/healthz"
@@ -124,16 +124,12 @@ If HTML still reports `DYNAMIC` after two requests:
 
 ## 4. Free-plan fallback: Page Rules
 
-Free plans have three Page Rules. If Cache Rules remain `DYNAMIC` for HTML,
+Free plans have three Page Rules, so one wildcard rule covers all three hosts. If Cache Rules remain `DYNAMIC` for HTML,
 create these **in this order**:
 
 1. `farzan.binchitects.com/api/*`
    - Cache Level: **Bypass**
-2. `farzan.binchitects.com/*`
-   - Cache Level: **Cache Everything**
-   - Edge Cache TTL: **2 hours**
-   - Browser Cache TTL: **Respect Existing Headers**
-3. `binchitects.com/*`
+2. `*binchitects.com/*` (covers `farzan.`, `code-arena.` and the apex; keep rule 1 above it)
    - Cache Level: **Cache Everything**
    - Edge Cache TTL: **2 hours**
    - Browser Cache TTL: **Respect Existing Headers**

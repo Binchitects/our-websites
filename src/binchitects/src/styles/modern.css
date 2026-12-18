@@ -65,3 +65,4 @@ h1, h2, h3, .hero-lockup, .work h2, .cta h2 {
 .work p { color: var(--paper-dim); }
 .work .lede { color: var(--paper); }
 .mast-argus { font-family: var(--font-sans); }
+.work .work-copy p, .work .work-copy p:not(.lede) { color: var(--paper-dim); } .work .work-copy .lede { color: var(--paper); }
